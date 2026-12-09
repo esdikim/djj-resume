@@ -52,6 +52,12 @@ export function buildMarkdown(templateId: string = "default"): string {
     lines.push(``);
     lines.push(`**Value Proposition** — ${r.valueProposition}`);
     lines.push(``);
+    lines.push(`**Career Companies** — ${r.companies.join(" · ")}`);
+    lines.push(``);
+    lines.push(`**Job Functions** — ${r.jobFunctions.join(" · ")}`);
+    lines.push(``);
+    lines.push(`**Core Strengths** — ${r.strengths.join(" · ")}`);
+    lines.push(``);
   }
   if (has(S, "competencies") && r.competencies.length) {
     lines.push(`## Core Competencies`);
@@ -67,13 +73,19 @@ export function buildMarkdown(templateId: string = "default"): string {
   }
   if (has(S, "achievements") && r.keyAchievements.length) {
     lines.push(`## Key Achievements (Quantified)`);
-    lines.push(`> 아래 수치는 기존 경력을 기반으로 한 추정치입니다. 실제 수치로 교체해 주세요.`);
-    lines.push(``);
     r.keyAchievements.forEach((k) => lines.push(`- **${k.metric}** — ${k.label}  \n  ${k.detail}`));
+    lines.push(``);
+  }
+  if (has(S, "patents")) {
+    lines.push(`## Patents & Intellectual Property`);
+    lines.push(`- **보유 규모**: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`);
+    lines.push(`- **기술 분야**: ${r.patents.fields.join(" · ")}`);
     lines.push(``);
   }
   if (has(S, "experience")) {
     lines.push(`## Professional Experience`);
+    lines.push(`**Career Companies** — ${r.companies.join(" · ")}`);
+    lines.push(``);
     lines.push(`### ${r.currentRole.company} — ${r.currentRole.role}`);
     lines.push(`*${r.currentRole.sub}*  `);
     lines.push(`${r.currentRole.period} · ${r.currentRole.location}`);
@@ -147,6 +159,8 @@ export function buildMarkdown(templateId: string = "default"): string {
   }
   if (has(S, "publications")) {
     lines.push(`## Publications`);
+    lines.push(`**${r.publicationSummary}**`);
+    lines.push(``);
     lines.push(`### 『IT 미래를 혁신할 오픈소스SW』 시리즈 (Samsung SDS 인사이트 리포트)`);
     r.ossSeries.forEach((s) =>
       lines.push(

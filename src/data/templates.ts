@@ -14,6 +14,7 @@ export type ResumeSectionId =
   | "competencies"
   | "expertise"
   | "achievements"
+  | "patents"
   | "experience"
   | "projects"
   | "earlier"
@@ -32,6 +33,7 @@ export const ALL_SECTIONS: ResumeSectionId[] = [
   "competencies",
   "expertise",
   "achievements",
+  "patents",
   "experience",
   "projects",
   "earlier",
@@ -79,6 +81,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "competencies",
       "expertise",
       "achievements",
+      "patents",
       "experience",
       "projects",
       "skills",
@@ -107,6 +110,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "competencies",
       "expertise",
       "achievements",
+      "patents",
       "experience",
       "projects",
       "earlier",
@@ -132,6 +136,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "summary",
       "competencies",
       "achievements",
+      "patents",
       "experience",
       "earlier",
       "reflections",
@@ -163,6 +168,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "earlier",
       "skills",
       "certifications",
+      "patents",
       "education",
       "publications",
       "speaking",

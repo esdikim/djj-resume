@@ -88,7 +88,10 @@ export async function exportDocx(templateId: string = "default") {
   if (S.has("summary")) {
     children.push(h("Professional Summary", HeadingLevel.HEADING_1, 28));
     children.push(p(r.summary));
-    children.push(p(`Value Proposition — ${r.valueProposition}`, { bold: true, spacingAfter: 200 }));
+    children.push(p(`Value Proposition — ${r.valueProposition}`, { bold: true }));
+    children.push(p(`Career Companies — ${r.companies.join(" · ")}`));
+    children.push(p(`Job Functions — ${r.jobFunctions.join(" · ")}`));
+    children.push(p(`Core Strengths — ${r.strengths.join(" · ")}`, { spacingAfter: 200 }));
   }
 
   // Core Competencies
@@ -158,9 +161,17 @@ export async function exportDocx(templateId: string = "default") {
     });
   }
 
+  // Patents
+  if (S.has("patents")) {
+    children.push(h("Patents & Intellectual Property", HeadingLevel.HEADING_1, 28));
+    children.push(bullet(`보유 규모: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`));
+    children.push(bullet(`기술 분야: ${r.patents.fields.join(" · ")}`));
+  }
+
   // Experience
   if (S.has("experience")) {
     children.push(h("Professional Experience", HeadingLevel.HEADING_1, 28));
+    children.push(p(`Career Companies — ${r.companies.join(" · ")}`, { bold: true }));
     children.push(h(`${r.currentRole.company} — ${r.currentRole.role}`, HeadingLevel.HEADING_2, 24));
     children.push(p(`${r.currentRole.sub}`, { bold: false }));
     children.push(p(`${r.currentRole.period} · ${r.currentRole.location}`, { spacingAfter: 120 }));
@@ -343,6 +354,7 @@ export async function exportDocx(templateId: string = "default") {
   // Publications
   if (S.has("publications")) {
     children.push(h("Publications", HeadingLevel.HEADING_1, 28));
+    children.push(p(r.publicationSummary, { bold: true }));
     children.push(h("『IT 미래를 혁신할 오픈소스SW』 시리즈", HeadingLevel.HEADING_2, 22));
     r.ossSeries.forEach((s) => {
       const titleRun = new TextRun({ text: `${s.n}. ${s.title}`, bold: true, size: 20, font: FONT, color: s.url ? "1D4ED8" : "111827", underline: s.url ? {} : undefined });

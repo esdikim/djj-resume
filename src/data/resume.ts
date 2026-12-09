@@ -9,22 +9,27 @@ export const resumeData = {
   phone: "[전화번호]",
   linkedin: "linkedin.com/in/sungdeok-kim",
 
-  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung Cloud Platform(SCP) 내재화·상품 개발을 리딩하며 OpenStack, VMware, Kubernetes, DevOps 자동화 전반을 아우르는 엔드투엔드 기술 책임을 수행하고 있습니다. 엔터프라이즈 고객의 기술 전략 파트너로서 RCA·인시던트 관리·SLA·솔루션 자문을 수행해 왔으며, 정보관리기술사·PMP 등 검증된 자격과 다수의 기고 활동으로 업계 발전에도 기여하고 있습니다.`,
+  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 국내외 특허 31건, 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
 
   stats: [
     { value: "30+", label: "Years in ICT (1996~)" },
+    { value: "31", label: "Patents (국내 28 · 해외 3)" },
+    { value: "10+", label: "Publications & Contributions" },
     { value: "40+", label: "Major Projects" },
-    { value: "12", label: "Certifications" },
-    { value: "8+", label: "Years on Cloud (2018~)" },
+    { value: "6", label: "Core Certifications" },
+    { value: "10+", label: "Years on Cloud (2016~)" },
   ],
 
   competencies: [
-    { title: "Cloud Architecture", desc: "IaaS · PaaS · SaaS, OpenStack, VMware, Samsung Cloud Platform 기반의 엔드투엔드 설계 및 내재화.", aud: ["cloud-tam", "solution-architect", "rnd"] },
-    { title: "DevOps & Automation", desc: "Ansible, AWX, Container, CI/CD, GitOps를 활용한 플랫폼 자동화와 운영 효율화.", aud: ["cloud-tam", "solution-architect", "rnd"] },
+    { title: "Cloud Platform Leadership", desc: "Samsung Cloud Platform(SCP) 개발 리더로서 SCP CMP 자체 개발, IaaS/PaaS 플랫폼 및 클라우드 상품 개발을 주도.", aud: ["cloud-tam", "solution-architect", "rnd"] },
+    { title: "Cloud Architecture", desc: "Kubernetes, OpenStack, VMware 기반 자체 클라우드와 IaaS·PaaS·SaaS의 엔드투엔드 설계 및 내재화.", aud: ["cloud-tam", "solution-architect", "rnd"] },
+    { title: "DevOps & Automation", desc: "Ansible, AWX, Container, CI/CD, GitOps를 활용한 클라우드 자동화와 운영 효율화.", aud: ["cloud-tam", "solution-architect", "rnd"] },
+    { title: "Project Management & PMO", desc: "프로젝트 관리와 PMO를 통한 일정·품질·리스크·이해관계자 관리 및 개발 조직 조율.", aud: ["pm-strategy", "cloud-tam", "solution-architect"] },
+    { title: "Service & Solution R&D", desc: "서비스 개발, 솔루션 개발, 연구개발 전 과정을 아우르는 기획·구현·검증 역량.", aud: ["rnd", "solution-architect", "pm-strategy"] },
     { title: "Technical Account Management", desc: "엔터프라이즈 고객 기술 파트너로서 RCA, SLA 관리, 솔루션 자문 수행.", aud: ["cloud-tam"] },
-    { title: "Strategic Planning", desc: "기술 로드맵 개발, 솔루션 기획, IT 거버넌스 및 경영혁신 마스터플랜 수립.", aud: ["pm-strategy", "solution-architect"] },
+    { title: "Technology Planning & Strategy", desc: "기술 기획, 기술 로드맵 개발, 솔루션 기획, IT 거버넌스 및 경영혁신 마스터플랜 수립.", aud: ["pm-strategy", "solution-architect"] },
     { title: "Incident & RCA", desc: "성능 이슈 분석, 근본 원인 분석, 인시던트 관리 및 안정화 프로세스 구축.", aud: ["cloud-tam"] },
-    { title: "Open Source Strategy", desc: "오픈소스 DBMS·플랫폼 도입 전략 수립, PostgreSQL 전환 등 다수의 OSS 내재화 리딩.", aud: ["rnd", "solution-architect", "pm-strategy"] },
+    { title: "Open Source & Data", desc: "오픈소스SW 솔루션 개발, PostgreSQL 내재화, 빅데이터·Hadoop·MapReduce·NoSQL 기반 분석.", aud: ["rnd", "solution-architect", "pm-strategy"] },
   ],
 
   currentRole: {
@@ -34,19 +39,21 @@ export const resumeData = {
     period: "2018.01 — 현재 (8년+)",
     location: "서울, 대한민국",
     responsibilities: [
-      "엔터프라이즈 클라이언트를 위한 클라우드 서비스 로드맵 설계 및 기술 지원",
-      "SCP 기반 플랫폼 상품 기획 및 기능 내재화 (Nuri Compute, GenAI Console)",
-      "대규모 IaaS/PaaS 클라우드 인프라 아키텍처 설계 및 PoC 수행",
-      "오픈소스(OpenStack, VMware) 기반 클라우드 내재화 프로젝트 리딩",
+      "Samsung Cloud Platform(SCP) 개발 리더 및 SCP CMP(Cloud Management Platform) 자체 개발",
+      "IaaS/PaaS 플랫폼, Kubernetes(K8s) 기반 서비스 및 클라우드 상품 개발",
+      "Ansible/AWX 기반 클라우드 자동화 및 배포·구성 변경 체계 구축",
+      "VMware·OpenStack 기반 자체 클라우드 개발 (2016년~현재)",
+      "프로젝트 관리·PMO·서비스/솔루션 개발·연구개발·기술 기획 수행",
       "성능 이슈 분석·근본 원인 분석(RCA) 및 인시던트 관리",
       "엔지니어 팀과 고객 간 기술 중재 및 Issue Resolution 주도",
     ],
     impact: [
       "SCP의 핵심 IaaS/CMP/PaaS 상품 라인업을 다년간 리드",
+      "SCP CMP 자체 개발로 플랫폼 관리 역량 내재화",
       "Ansible/AWX 기반 운영 자동화로 배포·구성 변경 효율 향상",
       "OpenStack/VMware 듀얼 스택 내재화로 벤더 종속성 완화",
       "GenAI Console 등 AI SaaS 콘솔 기획으로 차세대 서비스 라인 확장",
-      "사내 OSS 시리즈 기고 5편을 통해 전사 기술 문화 확산",
+      "클라우드·AI·위치추적·빅데이터·OTP·CDN 분야 국내외 특허 31건 보유",
     ],
   },
 
@@ -70,27 +77,28 @@ export const resumeData = {
     { period: "2013 (1년)", title: "VDI 로그 관리/검색 시스템 구축 · 빅데이터 실습 TF", desc: "Java/RHEL/Apache/Tomcat 기반 로그 시스템 및 빅데이터 전문가 양성.", aud: ["rnd", "solution-architect"] },
     { period: "2010–2012 (3년)", title: "기술 로드맵 / 경영혁신 마스터플랜", desc: "인프라본부 기술 로드맵, 본부 솔루션 경쟁력 강화 혁신과제 (BPM, 전략경영).", aud: ["pm-strategy", "solution-architect"] },
     { period: "2004–2009 (6년)", title: "RFID/USN 위치추적 솔루션 개발", desc: "PRO*C, Oracle, Windows Server 기반 SmartCity 위치추적 솔루션 개발.", aud: ["rnd"] },
-    { period: "1996–2003 (8년)", title: "UNITEL · AT&T Billing System 개발/운영", desc: "통신사 빌링/청구/수납 시스템 개발 및 운영, 청구 자동화 시스템 구축.", aud: ["rnd"] },
+    { period: "1996–2003 (7년)", title: "유니텔주식회사 · AT&T Billing System 개발/운영", desc: "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영, 청구 자동화 시스템 구축.", aud: ["rnd"] },
   ],
 
   skillGroups: [
-    { title: "Cloud Platforms", items: ["Samsung Cloud Platform (SCP)", "OpenStack", "VMware vSphere", "AWS (기초)", "CMP", "Hybrid Cloud"] },
-    { title: "DevOps & Automation", items: ["Ansible", "AWX", "Container (Docker)", "Kubernetes", "GitOps", "CI/CD", "SVN / Git"] },
-    { title: "Infrastructure", items: ["Linux (RHEL)", "Windows Server", "NAS", "SAN", "Apache", "Tomcat"] },
-    { title: "Databases", items: ["Oracle Database", "PostgreSQL", "MySQL"] },
+    { title: "Cloud Platforms & Products", items: ["Samsung Cloud Platform(SCP) 개발 리더", "SCP CMP 자체 개발", "IaaS/PaaS 플랫폼 개발", "Kubernetes(K8s) 기반 개발", "클라우드 상품 개발", "VMware·OpenStack 기반 자체 클라우드 개발 (2016년~현재)"] },
+    { title: "DevOps & Automation", items: ["Ansible/AWX 기반 클라우드 자동화", "Container (Docker)", "Kubernetes", "GitOps", "CI/CD", "SVN / Git"] },
+    { title: "Open Source & Data (기술별 3년)", items: ["오픈소스SW 기반 솔루션 개발", "PostgreSQL DB 내재화", "빅데이터·Hadoop·MapReduce·NoSQL 기반 분석"] },
+    { title: "Solution & Service Development", items: ["RFID/USN/RTLS 솔루션 개발 (5년)", "위치추적 솔루션 개발 (3년)", "빌링 시스템 — 유니텔·방송·e삼성 등 (7년)"] },
+    { title: "Infrastructure & Databases", items: ["Linux (RHEL)", "Windows Server", "NAS / SAN", "Apache / Tomcat", "Oracle Database", "PostgreSQL", "MySQL"] },
     { title: "Languages", items: ["Python", "Java", "Shell Script", "PHP", "PRO*C", "Ruby"] },
-    { title: "Strategy & PM", items: ["Agile", "MS Project", "BPM", "전략경영", "IT 전략/거버넌스", "기술 로드맵"] },
+    { title: "Project & Technology Management", items: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획", "Agile", "IT 전략/거버넌스", "기술 로드맵"] },
   ],
 
   certifications: [
-    { name: "정보관리기술사", org: "HRD Korea", year: "2024 (재취득) / 2004", featured: true },
-    { name: "PMP — Project Management Professional", org: "PMI", year: "2004", featured: true },
-    { name: "Samsung Cloud Platform Certified Cloud Engineer – Associate", org: "Samsung SDS", year: "2022", featured: true },
+    { name: "정보관리기술사 (74회)", org: "HRD Korea", year: "2024 (재취득) / 2004", featured: true },
+    { name: "PMP — 프로젝트관리전문가", org: "PMI", year: "2004", featured: true },
+    { name: "SCP — 클라우드개발전문가", org: "Samsung SDS", year: "2022", featured: true },
+    { name: "수석감리원", org: "한국정보통신공사협회", year: "2008", featured: true },
+    { name: "CCAH — 빅데이터전문가", org: "Cloudera", year: "2013", featured: true },
+    { name: "SCJP — 자바프로그래머", org: "SUN Microsystems", year: "1999", featured: true },
     { name: "SW검정 (Professional)", org: "Samsung", year: "2017" },
-    { name: "감리원", org: "한국정보통신공사협회", year: "2008" },
-    { name: "CCAH", org: "Microsoft", year: "2013" },
     { name: "GB (Green Belt)", org: "한국커리어개발원", year: "2005" },
-    { name: "SCJP — Sun Certified Java Programmer", org: "SUN Microsystems", year: "1999" },
     { name: "정보처리 산업기사", org: "HRD Korea", year: "1999" },
     { name: "워드프로세서 2급", org: "대한상공회의소", year: "1999" },
   ],
@@ -100,14 +108,24 @@ export const resumeData = {
   // ───────── 채용자(Recruiter) 관점 추가 섹션 ─────────
 
   // 1) Headline / Value Proposition — 이름 바로 아래 1~2줄 핵심 가치 제안
-  headline: "30년+ ICT 베테랑 | Samsung Cloud Platform 내재화 리더 | OSS·Data·GenAI Architect",
+  headline: "30년+ ICT | SCP·CMP 개발 리더 | PM·PMO·기술기획 | 특허 31건·기고 10회+",
   valueProposition:
-    "통신 빌링 → 솔루션 R&D → 오픈소스 전환 → 클라우드 플랫폼 내재화로 이어지는 30년의 일관된 ‘플랫폼 엔지니어링’ 여정. 기술과 비즈니스 사이의 통역자로서 엔터프라이즈 고객의 클라우드 여정을 끝까지 책임집니다.",
+    "통신 빌링 → 솔루션 R&D → 오픈소스·빅데이터 → 클라우드 플랫폼 내재화로 이어지는 30년의 플랫폼 엔지니어링 경험. 적극적이고 긍정적인 태도와 열정을 바탕으로, 기술 개발과 기술 기획의 균형을 갖춰 고객과 조직의 문제를 끝까지 해결합니다.",
+  companies: ["Samsung SDS", "삼성네트웍스", "유니텔주식회사"],
+  jobFunctions: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획"],
+  strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
+  patents: {
+    total: "총 31건",
+    domestic: "국내 28건",
+    overseas: "해외 3건",
+    fields: ["클라우드", "AI", "위치추적", "빅데이터", "OTP", "CDN"],
+  },
+  publicationSummary: "전자신문·정보처리학회·삼성블로그 등 10회 이상 기고",
 
   // 2) Expertise Matrix — 영역별 숙련도 (Expert / Advanced / Proficient)
   expertiseMatrix: [
-    { area: "Cloud Architecture (IaaS/PaaS/SaaS)", level: "Expert", years: "8+", aud: ["cloud-tam", "solution-architect", "rnd"] },
-    { area: "OpenStack / VMware 내재화", level: "Expert", years: "8+", aud: ["solution-architect", "rnd", "cloud-tam"] },
+    { area: "Cloud Architecture (IaaS/PaaS/SaaS)", level: "Expert", years: "10+", aud: ["cloud-tam", "solution-architect", "rnd"] },
+    { area: "OpenStack / VMware 자체 클라우드", level: "Expert", years: "10+", aud: ["solution-architect", "rnd", "cloud-tam"] },
     { area: "DevOps Automation (Ansible/AWX)", level: "Expert", years: "7+", aud: ["cloud-tam", "rnd", "solution-architect"] },
     { area: "Open Source Strategy & DBMS 전환", level: "Expert", years: "10+", aud: ["rnd", "solution-architect", "pm-strategy"] },
     { area: "Technical Account Management", level: "Advanced", years: "8+", aud: ["cloud-tam"] },
@@ -117,37 +135,37 @@ export const resumeData = {
     { area: "Big Data (Hadoop/Spark)", level: "Proficient", years: "3+", aud: ["rnd", "solution-architect"] },
   ],
 
-  // 3) Key Achievements (Quantified) — 정량적 성과 (기존 경력 기반 추정치, 실제 수치 검증 필요)
+  // 3) Key Achievements (Quantified) — 사용자가 제공한 실제 수치 중심
   keyAchievements: [
     {
-      metric: "₩수십억",
-      label: "OSS 전환 라이선스 비용 절감 효과 (추정)",
-      detail: "PostgreSQL·MariaDB 등 오픈소스 DBMS 도입·전환 프로젝트(2015~2016) 리드를 통해 상용 DBMS 라이선스 부담을 구조적으로 완화.",
+      metric: "31건",
+      label: "국내외 특허 보유 (국내 28건 · 해외 3건)",
+      detail: "클라우드, AI, 위치추적, 빅데이터, OTP, CDN 관련 특허를 통해 플랫폼·서비스 기술의 독창성을 입증.",
     },
     {
-      metric: "100MM+",
-      label: "Cloud 내재화 누적 투입 공수 리드 (2018~2025)",
-      detail: "SCP IaaS/CMP/PaaS·Nuri Compute·GenAI Console 등 10여 개 상품을 누적 100M/M 이상 규모로 기획/개발 리드.",
+      metric: "10회+",
+      label: "전문 매체·학회·기업 블로그 기고",
+      detail: "전자신문, 정보처리학회, 삼성블로그 등에 오픈소스·클라우드·위치추적 관련 기술 인사이트를 기고.",
     },
     {
-      metric: "40+",
-      label: "Major Project 수행 (1996~현재)",
-      detail: "통신 빌링, RFID/USN, 빅데이터, OSS, 클라우드 전 영역에 걸친 대형 프로젝트 수행 경험.",
+      metric: "2016년~",
+      label: "VMware·OpenStack 기반 자체 클라우드 개발",
+      detail: "SCP 개발 리더로서 CMP 자체 개발, IaaS/PaaS, Kubernetes, 클라우드 상품 및 Ansible/AWX 자동화를 추진.",
     },
     {
-      metric: "5편",
-      label: "전사 OSS 인사이트 시리즈 기고",
-      detail: "Samsung SDS 공식 채널을 통한 오픈소스 시리즈 5부작 기고로 사내·외 기술 문화 확산에 기여.",
+      metric: "3년 + 3년 + 3년",
+      label: "오픈소스·PostgreSQL·빅데이터 기술 경험",
+      detail: "오픈소스SW 솔루션 개발 3년, PostgreSQL DB 내재화 3년, 빅데이터·Hadoop·MapReduce·NoSQL 분석 3년.",
     },
     {
-      metric: "99.9%+",
-      label: "통신 빌링 시스템 청구 정합성 운영 (1996~2003)",
-      detail: "UNITEL/AT&T 빌링 시스템 8년 운영 기간 동안 대용량 야간 배치·청구 정합성 안정 운영.",
+      metric: "5년 + 3년",
+      label: "RFID/USN/RTLS 및 위치추적 솔루션 개발",
+      detail: "RFID/USN/RTLS 솔루션 개발 5년과 위치추적 솔루션 개발 3년의 현장 적용 경험 보유.",
     },
     {
-      metric: "2종",
-      label: "Dual-Stack 클라우드 내재화 (OpenStack + VMware)",
-      detail: "단일 벤더 종속 리스크 해소 및 고객 워크로드 특성에 맞춘 유연한 아키텍처 옵션 제공.",
+      metric: "7년",
+      label: "빌링 시스템 기술 경험",
+      detail: "유니텔, 방송, e삼성 등 빌링 시스템의 개발·운영 경험을 통해 대용량 트랜잭션과 정합성 관리 역량 축적.",
     },
   ],
 
@@ -166,7 +184,7 @@ export const resumeData = {
   // 5) Languages — 언어 능력
   languages: [
     { name: "한국어", level: "Native (모국어)" },
-    { name: "English", level: "Business (기술 문서 독해 · 글로벌 협업 가능)" },
+    { name: "English", level: "회화 중상 · 영어 PT 및 비즈니스 커뮤니케이션 가능" },
   ],
 
   // 6) Speaking & Community — 발표·커뮤니티 활동
