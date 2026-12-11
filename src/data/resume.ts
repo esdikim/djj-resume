@@ -9,7 +9,12 @@ export const resumeData = {
   phone: "[전화번호]",
   linkedin: "linkedin.com/in/sungdeok-kim",
 
-  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 특허 공보 31건(국내 출원 21건·해외·국제 문헌 10건), 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
+  // Executive Profile — 2개 문단 + Approach 한 줄
+  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다.
+
+통신 빌링에서 출발해 RFID/USN·위치추적 솔루션, 오픈소스·PostgreSQL·빅데이터 전환을 거쳐 클라우드 플랫폼 내재화까지, 시기마다 새로운 기술 영역을 직접 개발해 왔습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 특허 공보 31건(국내 출원 21건·해외·국제 문헌 10건), 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
+  approach:
+    "클라우드와 AI를 기술 도입 자체가 아닌 운영 효율과 기술 내재화의 수단으로 보고, 자동화·표준화·벤더 종속 완화 관점에서 설계와 도입을 판단합니다.",
 
   stats: [
     { value: "30+", label: "Years in ICT (1996~)" },
@@ -47,6 +52,14 @@ export const resumeData = {
       "성능 이슈 분석·근본 원인 분석(RCA) 및 인시던트 관리",
       "엔지니어 팀과 고객 간 기술 중재 및 Issue Resolution 주도",
     ],
+    scope:
+      "Samsung Cloud Platform(SCP) 개발 리더로서 CMP·IaaS/PaaS 플랫폼과 클라우드 상품의 기획·개발·내재화를 이끌고 있습니다.",
+    selectedCases: [
+      { name: "SCP 내재화 상품 — NURI · Nuri Compute (2024–2025)", desc: "Python 기반 클라우드 서비스 백엔드와 SaaS Compute 상품의 기획·개발을 리드." },
+      { name: "Generative AI SCP Console (2023)", desc: "SCP 위에서 동작하는 GenAI 콘솔 SaaS를 기획·개발." },
+      { name: "CMP · SCP 2.0 (2019–2022)", desc: "Ansible/AWX 기반 CMP 안정화와 CMP/VMware 통합 개발." },
+      { name: "OpenStack 내재화 (2024)", desc: "OpenStack 기반 클라우드 시스템 설계·구현 1단계 수행." },
+    ],
     impact: [
       "SCP의 핵심 IaaS/CMP/PaaS 상품 라인업을 다년간 리드",
       "SCP CMP 자체 개발로 플랫폼 관리 역량 내재화",
@@ -80,6 +93,65 @@ export const resumeData = {
     { period: "1996–2003 (7년)", title: "유니텔주식회사 · AT&T Billing System 개발/운영", desc: "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영, 청구 자동화 시스템 구축.", aud: ["rnd"] },
   ],
 
+  // 시기별 경력 — "소속/역할 · 기간 · 한 줄 범위 · 주요 업무 · Selected Impact Cases" 형식
+  // org가 비어 있으면 역할명만 표시한다 (재직 기간이 확인된 회사만 org에 기입).
+  careerStages: [
+    {
+      org: "",
+      title: "오픈소스·데이터 플랫폼 전환 | 솔루션 개발·R&D",
+      period: "2013 – 2017",
+      scope: "상용 중심 인프라를 오픈소스 DBMS·빅데이터 기반으로 전환하는 과제와 클라우드 자동화 R&D를 수행했습니다.",
+      bullets: [
+        "B2B 클라우드향 자동화(Smart Workflow) R&D — 공공/기업 대상 워크플로우 자동화 솔루션 연구개발 (2017)",
+        "PostgreSQL 적용/전환 과제 — 오픈소스 DBMS 도입·전환 프로젝트 리드, 18.0MM (2015–2016)",
+        "DB 동기화 고도화 및 CDN 분배시스템 개발 TF — Oracle·MySQL·PostgreSQL 동기화, GSLB·CDN 분배 시스템 설계 (2014)",
+        "VDI 로그 관리/검색 시스템 구축 및 빅데이터 실습 TF — Java/RHEL/Apache/Tomcat 기반 로그 시스템, 빅데이터 전문가 양성 (2013)",
+      ],
+      cases: [
+        { name: "오픈소스 DBMS 전환", desc: "PostgreSQL DB 내재화 3년 경험으로 이어진 도입·전환 과제 리드." },
+        { name: "GSLB·CDN 분배", desc: "관련 분야 특허 — [글로벌 서버 로드 밸런서의 동적 캐쉬 유효 기간 제어](https://djj-patent.lovable.app/patents/KR102295664B1)" },
+      ],
+      aud: ["rnd", "solution-architect", "pm-strategy"],
+    },
+    {
+      org: "",
+      title: "기술 기획·전략 | 기술 로드맵·경영혁신",
+      period: "2010 – 2012",
+      scope: "인프라본부의 기술 방향과 솔루션 경쟁력 강화를 위한 중장기 계획을 수립했습니다.",
+      bullets: [
+        "인프라본부 기술 로드맵 수립",
+        "본부 솔루션 경쟁력 강화 혁신과제 및 경영혁신 마스터플랜 수행 (BPM, 전략경영)",
+      ],
+      cases: [],
+      aud: ["pm-strategy", "solution-architect"],
+    },
+    {
+      org: "",
+      title: "RFID/USN·위치추적 솔루션 R&D | 솔루션 개발",
+      period: "2004 – 2009",
+      scope: "RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 현장에 적용했습니다.",
+      bullets: [
+        "PRO*C, Oracle, Windows Server 기반 SmartCity 위치추적 솔루션 개발",
+        "RFID/USN/RTLS 솔루션 개발 5년, 위치추적 솔루션 개발 3년",
+        "전자신문 「진화하는 위치추적서비스」 등 위치추적 분야 기고",
+      ],
+      cases: [],
+      aud: ["rnd"],
+    },
+    {
+      org: "유니텔주식회사",
+      title: "Billing System 개발·운영",
+      period: "1996 – 2003",
+      scope: "통신·방송 서비스의 빌링·청구·수납 시스템을 개발하고 운영했습니다.",
+      bullets: [
+        "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영 (7년)",
+        "AT&T Billing System 개발·운영 및 청구 자동화 시스템 구축",
+      ],
+      cases: [],
+      aud: ["rnd"],
+    },
+  ],
+
   skillGroups: [
     { title: "Cloud Platforms & Products", items: ["Samsung Cloud Platform(SCP) 개발 리더", "SCP CMP 자체 개발", "IaaS/PaaS 플랫폼 개발", "Kubernetes(K8s) 기반 개발", "클라우드 상품 개발", "VMware·OpenStack 기반 자체 클라우드 개발 (2016년~현재)"] },
     { title: "DevOps & Automation", items: ["Ansible/AWX 기반 클라우드 자동화", "Container (Docker)", "Kubernetes", "GitOps", "CI/CD", "SVN / Git"] },
@@ -109,11 +181,14 @@ export const resumeData = {
 
   // 1) Headline / Value Proposition — 이름 바로 아래 1~2줄 핵심 가치 제안
   headline: "30년+ ICT | SCP·CMP 개발 리더 | PM·PMO·기술기획 | 특허 공보 31건·기고 10회+",
+  // Positioning Statement — 이름·직함 바로 아래에 놓이는 한 문단
   valueProposition:
-    "통신 빌링 → 솔루션 R&D → 오픈소스·빅데이터 → 클라우드 플랫폼 내재화로 이어지는 30년의 플랫폼 엔지니어링 경험. 적극적이고 긍정적인 태도와 열정을 바탕으로, 기술 개발과 기술 기획의 균형을 갖춰 고객과 조직의 문제를 끝까지 해결합니다.",
+    "기업의 클라우드 플랫폼을 직접 설계·개발·내재화해 온 기술 리더. 통신 빌링 → 솔루션 R&D → 오픈소스·빅데이터 → 클라우드 플랫폼으로 이어지는 30년의 경험과 적극적·긍정적·열정적인 실행력으로, 기술 개발과 기술 기획을 연결해 고객과 조직의 문제를 끝까지 해결합니다.",
   companies: ["Samsung SDS", "삼성네트웍스", "유니텔주식회사"],
   jobFunctions: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획"],
   strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
+  // Additional — 경험한 도메인 범위 (기존 경력 항목에서 정리)
+  domainCoverage: ["엔터프라이즈 클라우드", "통신·방송 빌링", "SmartCity·위치추적", "공공·기업 업무 자동화", "데이터센터·인프라"],
   patents: {
     total: "총 31건",
     domestic: "국내 출원 21건",
@@ -195,38 +270,59 @@ export const resumeData = {
   ],
 
   // 3) Key Achievements (Quantified) — 사용자가 제공한 실제 수치 중심
+  // theme + statement는 "**주제:** 한 문장(핵심 수치 굵게)" 형식의 Highlighted Impact에 사용
   keyAchievements: [
     {
-      metric: "31건",
-      label: "특허 공보 (국내 출원 21건 · 해외·국제 문헌 10건)",
-      detail: "2007–2025년 공개 공보 기준으로 클라우드 운영, AI, 위치추적, 보안·인증, 데이터센터·인프라 기술의 독창성을 입증.",
-    },
-    {
-      metric: "10회+",
-      label: "전문 매체·학회·기업 블로그 기고",
-      detail: "전자신문, 정보처리학회, 삼성블로그 등에 오픈소스·클라우드·위치추적 관련 기술 인사이트를 기고.",
-    },
-    {
+      theme: "Cloud Platform 내재화",
+      statement: "Samsung Cloud Platform(SCP) 개발 리더로서 **CMP 자체 개발**과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 주도하고, **2016년부터** VMware·OpenStack 기반 자체 클라우드를 개발",
       metric: "2016년~",
       label: "VMware·OpenStack 기반 자체 클라우드 개발",
       detail: "SCP 개발 리더로서 CMP 자체 개발, IaaS/PaaS, Kubernetes, 클라우드 상품 및 Ansible/AWX 자동화를 추진.",
     },
     {
+      theme: "운영 자동화",
+      statement: "**Ansible/AWX** 기반 클라우드 자동화로 배포·구성 변경 체계를 구축하고 CMP 안정화를 추진",
+      metric: "Ansible/AWX",
+      label: "클라우드 운영 자동화",
+      detail: "Ansible/AWX 기반 배포·구성 변경 체계 구축과 CMP 안정화.",
+    },
+    {
+      theme: "지식재산",
+      statement: "클라우드 운영·AI·보안·인프라·위치추적 분야 **특허 공보 31건**(국내 출원 21건 · 해외·국제 문헌 10건, 2007–2025)",
+      metric: "31건",
+      label: "특허 공보 (국내 출원 21건 · 해외·국제 문헌 10건)",
+      detail: "2007–2025년 공개 공보 기준으로 클라우드 운영, AI, 위치추적, 보안·인증, 데이터센터·인프라 기술의 독창성을 입증.",
+    },
+    {
+      theme: "오픈소스·데이터 전환",
+      statement: "오픈소스SW 솔루션 개발 **3년**, PostgreSQL DB 내재화 **3년**, 빅데이터·Hadoop·MapReduce·NoSQL 분석 **3년**",
       metric: "3년 + 3년 + 3년",
       label: "오픈소스·PostgreSQL·빅데이터 기술 경험",
       detail: "오픈소스SW 솔루션 개발 3년, PostgreSQL DB 내재화 3년, 빅데이터·Hadoop·MapReduce·NoSQL 분석 3년.",
     },
     {
+      theme: "솔루션 R&D",
+      statement: "RFID/USN/RTLS 솔루션 개발 **5년**, 위치추적 솔루션 개발 **3년**의 현장 적용 경험",
       metric: "5년 + 3년",
       label: "RFID/USN/RTLS 및 위치추적 솔루션 개발",
       detail: "RFID/USN/RTLS 솔루션 개발 5년과 위치추적 솔루션 개발 3년의 현장 적용 경험 보유.",
     },
     {
+      theme: "빌링 도메인",
+      statement: "유니텔·방송·e삼성 등 빌링 시스템 **7년** 개발·운영",
       metric: "7년",
       label: "빌링 시스템 기술 경험",
       detail: "유니텔, 방송, e삼성 등 빌링 시스템의 개발·운영 경험을 통해 대용량 트랜잭션과 정합성 관리 역량 축적.",
     },
+    {
+      theme: "대외 활동",
+      statement: "전자신문·정보처리학회·삼성블로그 등 **10회 이상** 기고",
+      metric: "10회+",
+      label: "전문 매체·학회·기업 블로그 기고",
+      detail: "전자신문, 정보처리학회, 삼성블로그 등에 오픈소스·클라우드·위치추적 관련 기술 인사이트를 기고.",
+    },
   ],
+
 
   // 4) Leadership & People Management
   leadership: {

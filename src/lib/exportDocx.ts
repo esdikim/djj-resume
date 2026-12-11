@@ -40,6 +40,32 @@ function bullet(text: string) {
   });
 }
 
+// "**굵게**"와 "[제목](URL)"이 섞인 한 줄을 Word 런으로 변환
+function richRuns(text: string, size = 20): (TextRun | ExternalHyperlink)[] {
+  const out: (TextRun | ExternalHyperlink)[] = [];
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), size, font: FONT }));
+    if (m[1]) out.push(new TextRun({ text: m[1], bold: true, size, font: FONT }));
+    else
+      out.push(
+        new ExternalHyperlink({
+          link: m[3],
+          children: [new TextRun({ text: m[2], size, font: FONT, color: "1D4ED8", underline: {} })],
+        }),
+      );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(new TextRun({ text: text.slice(last), size, font: FONT }));
+  return out;
+}
+
+function labeled(label: string, text: string) {
+  return bulletRich([new TextRun({ text: `${label}: `, bold: true, size: 20, font: FONT }), ...richRuns(text)]);
+}
+
 function bulletRich(children: (TextRun | ExternalHyperlink)[]) {
   return new Paragraph({
     bullet: { level: 0 },
@@ -81,22 +107,34 @@ export async function exportDocx(templateId: string = "default") {
       spacing: { after: 120 },
       children: [new TextRun({ text: r.headline, bold: true, size: 22, font: FONT, color: "1D4ED8" })],
     }),
+    new Paragraph({
+      spacing: { after: 120 },
+      children: [
+        new TextRun({ text: "Positioning Statement — ", bold: true, size: 20, font: FONT }),
+        new TextRun({ text: r.valueProposition, size: 20, font: FONT }),
+      ],
+    }),
     p(`📍 ${r.location}  |  📧 ${r.email}  |  📞 ${r.phone}  |  🔗 ${r.linkedin}`, { size: 18, spacingAfter: 200 }),
   );
 
   // Summary
   if (S.has("summary")) {
-    children.push(h("Professional Summary", HeadingLevel.HEADING_1, 28));
-    children.push(p(r.summary));
-    children.push(p(`Value Proposition — ${r.valueProposition}`, { bold: true }));
-    children.push(p(`Career Companies — ${r.companies.join(" · ")}`));
-    children.push(p(`Job Functions — ${r.jobFunctions.join(" · ")}`));
-    children.push(p(`Core Strengths — ${r.strengths.join(" · ")}`, { spacingAfter: 200 }));
+    children.push(h("Executive Profile", HeadingLevel.HEADING_1, 28));
+    r.summary.split(/\n\s*\n/).forEach((para) => children.push(p(para.trim(), { spacingAfter: 120 })));
+    children.push(
+      new Paragraph({
+        spacing: { after: 200 },
+        children: [
+          new TextRun({ text: "Approach — ", bold: true, size: 20, font: FONT }),
+          new TextRun({ text: r.approach, size: 20, font: FONT }),
+        ],
+      }),
+    );
   }
 
   // Core Competencies
   if (S.has("competencies") && r.competencies.length) {
-    children.push(h("Core Competencies", HeadingLevel.HEADING_1, 28));
+    children.push(h("Core Expertise", HeadingLevel.HEADING_1, 28));
     r.competencies.forEach((c) =>
       children.push(
         new Paragraph({
@@ -141,24 +179,8 @@ export async function exportDocx(templateId: string = "default") {
 
   // Key Achievements
   if (S.has("achievements") && r.keyAchievements.length) {
-    children.push(h("Key Achievements (Quantified)", HeadingLevel.HEADING_1, 28));
-    r.keyAchievements.forEach((k) => {
-      children.push(
-        new Paragraph({
-          bullet: { level: 0 },
-          spacing: { after: 40 },
-          children: [
-            new TextRun({ text: `${k.metric} — `, bold: true, color: "1D4ED8", size: 22, font: FONT }),
-            new TextRun({ text: k.label, bold: true, size: 20, font: FONT }),
-          ],
-        }),
-        new Paragraph({
-          spacing: { after: 100 },
-          indent: { left: 720 },
-          children: [new TextRun({ text: k.detail, size: 18, font: FONT, color: "4B5563" })],
-        }),
-      );
-    });
+    children.push(h("Highlighted Impact", HeadingLevel.HEADING_1, 28));
+    r.keyAchievements.forEach((k) => children.push(labeled(k.theme, k.statement)));
   }
 
   // Patents
@@ -221,17 +243,24 @@ export async function exportDocx(templateId: string = "default") {
   if (S.has("experience")) {
     children.push(h("Professional Experience", HeadingLevel.HEADING_1, 28));
     children.push(p(`Career Companies — ${r.companies.join(" · ")}`, { bold: true }));
-    children.push(h(`${r.currentRole.company} — ${r.currentRole.role}`, HeadingLevel.HEADING_2, 24));
-    children.push(p(`${r.currentRole.sub}`, { bold: false }));
-    children.push(p(`${r.currentRole.period} · ${r.currentRole.location}`, { spacingAfter: 120 }));
-    children.push(p("Key Responsibilities", { bold: true }));
+    children.push(h(`${r.currentRole.company} | ${r.currentRole.role}`, HeadingLevel.HEADING_2, 24));
+    children.push(p(`${r.currentRole.period} | ${r.currentRole.location}`, { bold: true }));
+    children.push(
+      new Paragraph({
+        spacing: { after: 80 },
+        children: [new TextRun({ text: r.currentRole.sub, italics: true, size: 20, font: FONT, color: "4B5563" })],
+      }),
+    );
+    children.push(p(r.currentRole.scope, { spacingAfter: 120 }));
     r.currentRole.responsibilities.forEach((x) => children.push(bullet(x)));
     children.push(p("Impact & Outcomes", { bold: true }));
     r.currentRole.impact.forEach((x) => children.push(bullet(x)));
+    children.push(p("Selected Impact Cases", { bold: true }));
+    r.currentRole.selectedCases.forEach((c) => children.push(labeled(c.name, c.desc)));
   }
 
   if (S.has("projects")) {
-    children.push(h("Representative Projects (Cloud Era 2018+)", HeadingLevel.HEADING_2, 24));
+    children.push(p("Representative Projects (Cloud Era 2018+)", { bold: true }));
     r.recentProjects.forEach((proj) => {
       children.push(
         new Paragraph({
@@ -251,20 +280,17 @@ export async function exportDocx(templateId: string = "default") {
     });
   }
 
-  if (S.has("earlier") && r.earlierHighlights.length) {
-    children.push(h("Earlier Career (1996–2017)", HeadingLevel.HEADING_2, 24));
-    r.earlierHighlights.forEach((hl) =>
-      children.push(
-        new Paragraph({
-          bullet: { level: 0 },
-          spacing: { after: 60 },
-          children: [
-            new TextRun({ text: `[${hl.period}] ${hl.title} — `, bold: true, size: 20, font: FONT }),
-            new TextRun({ text: hl.desc, size: 20, font: FONT }),
-          ],
-        }),
-      ),
-    );
+  if (S.has("earlier") && r.careerStages.length) {
+    r.careerStages.forEach((st) => {
+      children.push(h(`${st.org ? `${st.org} | ` : ""}${st.title}`, HeadingLevel.HEADING_2, 24));
+      children.push(p(st.period, { bold: true }));
+      children.push(p(st.scope, { spacingAfter: 120 }));
+      st.bullets.forEach((b) => children.push(bullet(b)));
+      if (st.cases.length) {
+        children.push(p("Selected Impact Cases", { bold: true }));
+        st.cases.forEach((c) => children.push(labeled(c.name, c.desc)));
+      }
+    });
   }
 
   // Reflections
@@ -431,6 +457,14 @@ export async function exportDocx(templateId: string = "default") {
         }),
       );
     });
+  }
+
+  // Additional
+  if (S.has("additional")) {
+    children.push(h("Additional", HeadingLevel.HEADING_1, 28));
+    children.push(labeled("Domain Coverage", r.domainCoverage.join(" · ")));
+    children.push(labeled("Job Functions", r.jobFunctions.join(" · ")));
+    children.push(labeled("Core Strengths", r.strengths.join(" · ")));
   }
 
   // References

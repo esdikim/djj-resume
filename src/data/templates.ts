@@ -26,6 +26,7 @@ export type ResumeSectionId =
   | "languages"
   | "speaking"
   | "publications"
+  | "additional"
   | "references";
 
 export const ALL_SECTIONS: ResumeSectionId[] = [
@@ -45,6 +46,7 @@ export const ALL_SECTIONS: ResumeSectionId[] = [
   "languages",
   "speaking",
   "publications",
+  "additional",
   "references",
 ];
 
@@ -91,6 +93,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "speaking",
       "publications",
       "education",
+      "additional",
       "references",
     ],
     overrides: {
@@ -118,6 +121,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "certifications",
       "education",
       "publications",
+      "additional",
       "references",
     ],
     overrides: {
@@ -145,6 +149,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "education",
       "languages",
       "speaking",
+      "additional",
       "references",
     ],
     overrides: {
@@ -172,6 +177,7 @@ export const TEMPLATES: ResumeTemplate[] = [
       "education",
       "publications",
       "speaking",
+      "additional",
       "references",
     ],
     overrides: {

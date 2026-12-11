@@ -20,6 +20,7 @@ export function getFilteredResume(templateId: string = "default") {
       expertiseMatrix: filter(r.expertiseMatrix),
       keyAchievements: filter(r.keyAchievements),
       earlierHighlights: filter(r.earlierHighlights),
+      careerStages: filter(r.careerStages),
       reflections: filter(r.reflections),
     },
   };
@@ -39,6 +40,8 @@ export function buildMarkdown(templateId: string = "default"): string {
   lines.push(``);
   lines.push(`> ${r.headline}`);
   lines.push(``);
+  lines.push(`**Positioning Statement** — ${r.valueProposition}`);
+  lines.push(``);
   lines.push(`📍 ${r.location}  |  📧 ${r.email}  |  📞 ${r.phone}  |  🔗 ${r.linkedin}`);
   lines.push(``);
   lines.push(`*Template: **${tpl.name}***`);
@@ -47,20 +50,16 @@ export function buildMarkdown(templateId: string = "default"): string {
   lines.push(``);
 
   if (has(S, "summary")) {
-    lines.push(`## Professional Summary`);
-    lines.push(r.summary);
-    lines.push(``);
-    lines.push(`**Value Proposition** — ${r.valueProposition}`);
-    lines.push(``);
-    lines.push(`**Career Companies** — ${r.companies.join(" · ")}`);
-    lines.push(``);
-    lines.push(`**Job Functions** — ${r.jobFunctions.join(" · ")}`);
-    lines.push(``);
-    lines.push(`**Core Strengths** — ${r.strengths.join(" · ")}`);
+    lines.push(`## Executive Profile`);
+    r.summary.split(/\n\s*\n/).forEach((para) => {
+      lines.push(para.trim());
+      lines.push(``);
+    });
+    lines.push(`**Approach** — ${r.approach}`);
     lines.push(``);
   }
   if (has(S, "competencies") && r.competencies.length) {
-    lines.push(`## Core Competencies`);
+    lines.push(`## Core Expertise`);
     r.competencies.forEach((c) => lines.push(`- **${c.title}**: ${c.desc}`));
     lines.push(``);
   }
@@ -72,8 +71,8 @@ export function buildMarkdown(templateId: string = "default"): string {
     lines.push(``);
   }
   if (has(S, "achievements") && r.keyAchievements.length) {
-    lines.push(`## Key Achievements (Quantified)`);
-    r.keyAchievements.forEach((k) => lines.push(`- **${k.metric}** — ${k.label}  \n  ${k.detail}`));
+    lines.push(`## Highlighted Impact`);
+    r.keyAchievements.forEach((k) => lines.push(`- **${k.theme}:** ${k.statement}`));
     lines.push(``);
   }
   if (has(S, "patents")) {
@@ -94,28 +93,45 @@ export function buildMarkdown(templateId: string = "default"): string {
     lines.push(`## Professional Experience`);
     lines.push(`**Career Companies** — ${r.companies.join(" · ")}`);
     lines.push(``);
-    lines.push(`### ${r.currentRole.company} — ${r.currentRole.role}`);
-    lines.push(`*${r.currentRole.sub}*  `);
-    lines.push(`${r.currentRole.period} · ${r.currentRole.location}`);
+    lines.push(`### ${r.currentRole.company} | ${r.currentRole.role}`);
+    lines.push(`**${r.currentRole.period} | ${r.currentRole.location}**  `);
+    lines.push(`*${r.currentRole.sub}*`);
     lines.push(``);
-    lines.push(`**Key Responsibilities**`);
+    lines.push(r.currentRole.scope);
+    lines.push(``);
     r.currentRole.responsibilities.forEach((x) => lines.push(`- ${x}`));
     lines.push(``);
     lines.push(`**Impact & Outcomes**`);
     r.currentRole.impact.forEach((x) => lines.push(`- ${x}`));
     lines.push(``);
+    lines.push(`**Selected Impact Cases**`);
+    r.currentRole.selectedCases.forEach((c) => lines.push(`- **${c.name}:** ${c.desc}`));
+    lines.push(``);
   }
   if (has(S, "projects")) {
-    lines.push(`### Representative Projects (Cloud Era 2018+)`);
+    lines.push(`**Representative Projects (Cloud Era 2018+)**`);
     r.recentProjects.forEach((p) =>
       lines.push(`- **[${p.year}] ${p.name}** — ${p.desc}  \n  Tags: ${p.tags.join(", ")}`),
     );
     lines.push(``);
   }
-  if (has(S, "earlier") && r.earlierHighlights.length) {
-    lines.push(`### Earlier Career (1996–2017)`);
-    r.earlierHighlights.forEach((h) => lines.push(`- **[${h.period}] ${h.title}** — ${h.desc}`));
-    lines.push(``);
+  if (has(S, "earlier") && r.careerStages.length) {
+    r.careerStages.forEach((st) => {
+      lines.push(`---`);
+      lines.push(``);
+      lines.push(`### ${st.org ? `${st.org} | ` : ""}${st.title}`);
+      lines.push(`**${st.period}**`);
+      lines.push(``);
+      lines.push(st.scope);
+      lines.push(``);
+      st.bullets.forEach((b) => lines.push(`- ${b}`));
+      lines.push(``);
+      if (st.cases.length) {
+        lines.push(`**Selected Impact Cases**`);
+        st.cases.forEach((c) => lines.push(`- **${c.name}:** ${c.desc}`));
+        lines.push(``);
+      }
+    });
   }
   if (has(S, "reflections") && r.reflections.length) {
     lines.push(`## Career Reflections`);
@@ -182,6 +198,13 @@ export function buildMarkdown(templateId: string = "default"): string {
     r.articles.forEach((a) =>
       lines.push(a.url ? `- 「[${a.title}](${a.url})」 — ${a.outlet}` : `- 「${a.title}」 — ${a.outlet}`),
     );
+    lines.push(``);
+  }
+  if (has(S, "additional")) {
+    lines.push(`## Additional`);
+    lines.push(`- **Domain Coverage**: ${r.domainCoverage.join(" · ")}`);
+    lines.push(`- **Job Functions**: ${r.jobFunctions.join(" · ")}`);
+    lines.push(`- **Core Strengths**: ${r.strengths.join(" · ")}`);
     lines.push(``);
   }
   if (has(S, "references")) {
