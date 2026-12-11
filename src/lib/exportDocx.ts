@@ -285,7 +285,7 @@ export async function exportDocx(templateId: string = "default") {
       children.push(h(`${st.org ? `${st.org} | ` : ""}${st.title}`, HeadingLevel.HEADING_2, 24));
       children.push(p(st.period, { bold: true }));
       children.push(p(st.scope, { spacingAfter: 120 }));
-      st.bullets.forEach((b) => children.push(bullet(b)));
+      st.bullets.forEach((b) => children.push(bulletRich(richRuns(b))));
       if (st.cases.length) {
         children.push(p("Selected Impact Cases", { bold: true }));
         st.cases.forEach((c) => children.push(labeled(c.name, c.desc)));
@@ -464,6 +464,8 @@ export async function exportDocx(templateId: string = "default") {
     children.push(h("Additional", HeadingLevel.HEADING_1, 28));
     children.push(labeled("Domain Coverage", r.domainCoverage.join(" · ")));
     children.push(labeled("Job Functions", r.jobFunctions.join(" · ")));
+    children.push(labeled("Job Track", r.jobTrack.join(" → ")));
+    children.push(labeled("Professional Interests", r.interests.join(" · ")));
     children.push(labeled("Core Strengths", r.strengths.join(" · ")));
   }
 

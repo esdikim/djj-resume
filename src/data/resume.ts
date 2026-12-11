@@ -10,7 +10,7 @@ export const resumeData = {
   linkedin: "linkedin.com/in/sungdeok-kim",
 
   // Executive Profile — 2개 문단 + Approach 한 줄
-  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다.
+  summary: `30년+ ICT 경력(1996.01 입사~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다.
 
 통신 빌링에서 출발해 RFID/USN·위치추적 솔루션, 오픈소스·PostgreSQL·빅데이터 전환을 거쳐 클라우드 플랫폼 내재화까지, 시기마다 새로운 기술 영역을 직접 개발해 왔습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 특허 공보 31건(국내 출원 21건·해외·국제 문헌 10건), 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
   approach:
@@ -71,16 +71,16 @@ export const resumeData = {
   },
 
   recentProjects: [
-    { year: "2025", name: "Nuri Compute 상품 개발", desc: "SCP 내재화 기반 Python SaaS Compute 상품 기획 및 개발 리드 (12.1MM).", tags: ["SCP", "Python", "SaaS", "IaaS"] },
-    { year: "2024", name: "NURI 내재화 상품 개발", desc: "SCP 내재화 상품 개발 — Python 기반 클라우드 서비스 백엔드 구축 (11.0MM).", tags: ["SCP", "Python", "Cloud Native"] },
-    { year: "2024", name: "OpenStack 내재화 개발", desc: "OpenStack 기반 클라우드 시스템 설계 및 구현 — 내재화 1단계 (1.0MM).", tags: ["OpenStack", "IaaS", "Open Source"] },
-    { year: "2023", name: "Generative AI SCP Console 개발", desc: "Samsung Cloud Platform 위에서 동작하는 GenAI 콘솔 SaaS 기획 및 개발 (6.1MM).", tags: ["GenAI", "SaaS", "Console"] },
-    { year: "2023", name: "VMWare 기반 SCP 개발", desc: "서버 애플리케이션 프레임워크 활용, VM 기반 SCP 플랫폼 개발 (12.0MM).", tags: ["VMware", "VM", "Framework"] },
-    { year: "2022", name: "CMP_VMWare 개발 (SCP 2.0)", desc: "클라우드 인프라 기술과 AWX를 활용한 CMP/VMware 통합 개발 (6.0MM).", tags: ["CMP", "VMware", "AWX", "Ansible"] },
-    { year: "2021–22", name: "21년/22년 클라우드 플랫폼 개발", desc: "솔루션 개발자로서 IaaS/Container 기반 SCP 플랫폼 통합 개발 및 운영 (18.0MM).", tags: ["IaaS", "Container", "Ansible", "AWX"] },
-    { year: "2020", name: "20년 클라우드 플랫폼 개발", desc: "PaaS·Container·Ansible 기반 클라우드 플랫폼 개발 (12.0MM).", tags: ["PaaS", "Container", "Ansible"] },
-    { year: "2019", name: "CMP 안정화 및 개선", desc: "Ansible/AWX 기반 IaaS·PaaS 클라우드 관리 플랫폼 안정화 (11.0MM).", tags: ["CMP", "Ansible", "AWX"] },
-    { year: "2018", name: "차세대 클라우드 플랫폼 구축 [SS지원]", desc: "솔루션 기획자로서 차세대 클라우드 플랫폼 아키텍처 설계 및 자동화 도입 (8.1MM).", tags: ["Cloud Platform", "Ansible", "AWX"] },
+    { year: "2025", name: "Nuri Compute 상품 개발", desc: "SCP 내재화 기반 Python SaaS Compute 상품 기획 및 개발 리드 (2025.01–2025.12 · 12.1MM).", tags: ["SCP", "Python", "SaaS", "IaaS"] },
+    { year: "2024", name: "NURI 내재화 상품 개발", desc: "SCP 내재화 상품 개발 — Python 기반 클라우드 서비스 백엔드 구축 (2024.02–2024.12 · 11.0MM).", tags: ["SCP", "Python", "Cloud Native"] },
+    { year: "2024", name: "OpenStack 내재화 개발", desc: "OpenStack 기반 클라우드 시스템 설계 및 구현 — 내재화 1단계 (2024.01 · 1.0MM).", tags: ["OpenStack", "IaaS", "Open Source"] },
+    { year: "2023", name: "Generative AI SCP Console 개발", desc: "Samsung Cloud Platform 위에서 동작하는 GenAI 콘솔 SaaS 기획 및 개발 (2023.06–2023.12 · 6.1MM).", tags: ["GenAI", "SaaS", "Console"] },
+    { year: "2023", name: "VMWare 기반 SCP 개발", desc: "서버 애플리케이션 프레임워크 활용, VM 기반 SCP 플랫폼 개발, SCP 플랫폼 개발그룹 활동 병행 (2023.01–2023.12 · 12.0MM).", tags: ["VMware", "VM", "Framework"] },
+    { year: "2022", name: "CMP_VMWare 개발 (SCP 2.0)", desc: "클라우드 인프라 기술과 AWX를 활용한 CMP/VMware 통합 개발 (2022.07–2022.12 · 6.0MM).", tags: ["CMP", "VMware", "AWX", "Ansible"] },
+    { year: "2021–22", name: "21년/22년 클라우드 플랫폼 개발", desc: "솔루션 개발자로서 IaaS/Container 기반 SCP 플랫폼 통합 개발 및 운영 (2021.01–2022.06 · 18.0MM).", tags: ["IaaS", "Container", "Ansible", "AWX"] },
+    { year: "2020", name: "20년 클라우드 플랫폼 개발", desc: "PaaS·Container·Ansible 기반 클라우드 플랫폼 개발 — 솔루션 개발자 (2020.01–2020.12 · 12.0MM).", tags: ["PaaS", "Container", "Ansible"] },
+    { year: "2019", name: "CMP 안정화 및 개선", desc: "Ansible/AWX 기반 IaaS·PaaS 클라우드 관리 플랫폼 안정화 — 솔루션 개발자 (2019.02–2019.12 · 11.0MM).", tags: ["CMP", "Ansible", "AWX"] },
+    { year: "2018", name: "차세대 클라우드 플랫폼 구축 [SS지원]", desc: "솔루션 기획자로서 차세대 클라우드 플랫폼 아키텍처 설계 및 자동화 도입 (2018.01–2018.09 · 8.1MM).", tags: ["Cloud Platform", "Ansible", "AWX"] },
   ],
 
   earlierHighlights: [
@@ -98,18 +98,23 @@ export const resumeData = {
   careerStages: [
     {
       org: "",
-      title: "오픈소스·데이터 플랫폼 전환 | 솔루션 개발·R&D",
+      title: "오픈소스·데이터 플랫폼 전환 | 연구개발·연구기획",
       period: "2013 – 2017",
-      scope: "상용 중심 인프라를 오픈소스 DBMS·빅데이터 기반으로 전환하는 과제와 클라우드 자동화 R&D를 수행했습니다.",
+      scope: "상용 중심 인프라를 오픈소스 DBMS·빅데이터 기반으로 전환하는 과제와 B2B 클라우드 자동화 R&D를 연구 개발자·연구기획자로 수행했습니다.",
       bullets: [
-        "B2B 클라우드향 자동화(Smart Workflow) R&D — 공공/기업 대상 워크플로우 자동화 솔루션 연구개발 (2017)",
-        "PostgreSQL 적용/전환 과제 — 오픈소스 DBMS 도입·전환 프로젝트 리드, 18.0MM (2015–2016)",
-        "DB 동기화 고도화 및 CDN 분배시스템 개발 TF — Oracle·MySQL·PostgreSQL 동기화, GSLB·CDN 분배 시스템 설계 (2014)",
-        "VDI 로그 관리/검색 시스템 구축 및 빅데이터 실습 TF — Java/RHEL/Apache/Tomcat 기반 로그 시스템, 빅데이터 전문가 양성 (2013)",
+        "**B2B 클라우드향 자동화** (2017.01–2017.12 · 11.9MM · 연구 개발자) — Smart Workflow 기반 공공/기업 대상 워크플로우 자동화 솔루션 연구개발",
+        "**PostgreSQL 적용/전환 과제** (2015.07–2016.12 · 18.0MM · 연구 개발자) — 오픈소스 DBMS 도입·전환",
+        "**DB 동기화 고도화** (2014.05–2014.06 · 1.9MM · 연구기획자) — Oracle Database·MySQL·PostgreSQL 동기화",
+        "**CDN 분배시스템 개발 TF** (2014.01–2014.04 · 3.0MM · 연구 개발자) — CDN·GSLB 분배 시스템",
+        "**VDI 로그 관리/검색 시스템 구축** (2013.08–2013.12 · 4.4MM) — Java, RHEL, MySQL, Apache/Tomcat, NAS/SAN 기반 응용서비스 설계·개발 및 프로젝트 관리",
+        "**VDI 로그 분석** (2013.08–2013.10 · 2.9MM) — ICT·프로세스 컨설팅, Agile 방식 프로젝트 관리",
+        "**빅데이터 실습과제 TF** (2013.05–2013.07 · 2.9MM) — Python·PHP·MySQL 기반 솔루션 개발",
+        "**센터 내 빅데이터 전문가 양성** (2013.01–2013.04 · 3.5MM) — Java·RHEL·MySQL 기반 실습 및 프로젝트 관리",
       ],
       cases: [
-        { name: "오픈소스 DBMS 전환", desc: "PostgreSQL DB 내재화 3년 경험으로 이어진 도입·전환 과제 리드." },
+        { name: "오픈소스 DBMS 전환", desc: "18.0MM 규모의 PostgreSQL 적용/전환 과제를 수행하고, 「PostgreSQL 전환 과제」 사내 기술 보고서(2016.12)로 정리." },
         { name: "GSLB·CDN 분배", desc: "관련 분야 특허 — [글로벌 서버 로드 밸런서의 동적 캐쉬 유효 기간 제어](https://djj-patent.lovable.app/patents/KR102295664B1)" },
+        { name: "빅데이터 역량", desc: "전문가 양성 과정과 실습과제 TF를 수행했고, 같은 해 CCAH 취득(2013.07)." },
       ],
       aud: ["rnd", "solution-architect", "pm-strategy"],
     },
@@ -117,21 +122,26 @@ export const resumeData = {
       org: "",
       title: "기술 기획·전략 | 기술 로드맵·경영혁신",
       period: "2010 – 2012",
-      scope: "인프라본부의 기술 방향과 솔루션 경쟁력 강화를 위한 중장기 계획을 수립했습니다.",
+      scope: "인프라본부의 기술 방향, 신규 솔루션, 솔루션 경쟁력 강화를 위한 중장기 계획을 수립하고 추진했습니다.",
       bullets: [
-        "인프라본부 기술 로드맵 수립",
-        "본부 솔루션 경쟁력 강화 혁신과제 및 경영혁신 마스터플랜 수행 (BPM, 전략경영)",
+        "**본부 솔루션 경쟁력 강화 혁신과제** (2011.01–2012.12 · 연 11.9MM) — 기술기획, BPM, MS Project, 전략경영",
+        "**경영혁신 마스터플랜 수립 및 추진** (2010.09–2012.08 · 23.9MM)",
+        "**빅데이터 플랫폼 구축 사전 TF** (2012.08 · 0.3MM) — 기술기획",
+        "**ARC Plan 3.0** (2010.01–2010.12 · 11.9MM) — 프로젝트 관리, 프로젝트 사업관리",
+        "**신규 솔루션 발굴** (2010.02–2010.08 · 6.9MM) — 비즈니스 서비스 분석, 연구개발, 기술기획",
+        "**인프라본부 기술로드맵 개발** (2010.02–2010.08 · 6.3MM) — 정보전략/기획, 고객분석, IT 전략/거버넌스 수립",
       ],
       cases: [],
       aud: ["pm-strategy", "solution-architect"],
     },
     {
       org: "",
-      title: "RFID/USN·위치추적 솔루션 R&D | 솔루션 개발",
+      title: "RFID/USN·위치추적 솔루션 R&D | 연구개발",
       period: "2004 – 2009",
-      scope: "RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 현장에 적용했습니다.",
+      scope: "RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 구축에 적용했습니다.",
       bullets: [
-        "PRO*C, Oracle, Windows Server 기반 SmartCity 위치추적 솔루션 개발",
+        "**RFID/USN 위치추적 솔루션 개발** (2009.01–2009.12 · 11.9MM) — 연구개발·솔루션 개발·프로젝트 관리, SmartCity 구축",
+        "PRO*C, Oracle Database, Windows Server, Apache, SVN, MS Project 활용",
         "RFID/USN/RTLS 솔루션 개발 5년, 위치추적 솔루션 개발 3년",
         "전자신문 「진화하는 위치추적서비스」 등 위치추적 분야 기고",
       ],
@@ -142,10 +152,16 @@ export const resumeData = {
       org: "유니텔주식회사",
       title: "Billing System 개발·운영",
       period: "1996 – 2003",
-      scope: "통신·방송 서비스의 빌링·청구·수납 시스템을 개발하고 운영했습니다.",
+      scope: "통신·방송 서비스의 빌링·청구·수납 시스템을 개발하고 운영했습니다 (빌링 7년).",
       bullets: [
-        "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영 (7년)",
-        "AT&T Billing System 개발·운영 및 청구 자동화 시스템 구축",
+        "**UNITEL Billing System 개발** (1996.05–1999.02 · 32.4MM)",
+        "**AT&T Billing System 개발 및 운영** (1997.07–1998.10 · 15.6MM)",
+        "**유니텔 빌링 청구시스템 운영** (1997.12–1999.11 · 23.6MM)",
+        "**유니텔 빌링 수납시스템 운영** (1996.11–1997.12 · 13.0MM)",
+        "**유니텔 빌링시스템(고객) 운영** (1999.05–1999.11 · 6.0MM)",
+        "**청구작업자동화 시스템 개발** (1999.08–2000.02 · 6.0MM)",
+        "도움방관리시스템 (1997.03–1997.08 · 5.0MM), 우편물관리시스템 (1996.08–1996.11 · 3.0MM)",
+        "유니텔·방송·e삼성 등 빌링 업무 수행 — Billing Software 직무 (2001.04–2003.07)",
       ],
       cases: [],
       aud: ["rnd"],
@@ -154,26 +170,27 @@ export const resumeData = {
 
   skillGroups: [
     { title: "Cloud Platforms & Products", items: ["Samsung Cloud Platform(SCP) 개발 리더", "SCP CMP 자체 개발", "IaaS/PaaS 플랫폼 개발", "Kubernetes(K8s) 기반 개발", "클라우드 상품 개발", "VMware·OpenStack 기반 자체 클라우드 개발 (2016년~현재)"] },
-    { title: "DevOps & Automation", items: ["Ansible/AWX 기반 클라우드 자동화", "Container (Docker)", "Kubernetes", "GitOps", "CI/CD", "SVN / Git"] },
+    { title: "DevOps & Automation", items: ["Ansible/AWX 기반 클라우드 자동화", "Container (Docker)", "Kubernetes", "GitOps", "CI/CD", "SVN / CVS / Git"] },
     { title: "Open Source & Data (기술별 3년)", items: ["오픈소스SW 기반 솔루션 개발", "PostgreSQL DB 내재화", "빅데이터·Hadoop·MapReduce·NoSQL 기반 분석"] },
     { title: "Solution & Service Development", items: ["RFID/USN/RTLS 솔루션 개발 (5년)", "위치추적 솔루션 개발 (3년)", "빌링 시스템 — 유니텔·방송·e삼성 등 (7년)"] },
-    { title: "Infrastructure & Databases", items: ["Linux (RHEL)", "Windows Server", "NAS / SAN", "Apache / Tomcat", "Oracle Database", "PostgreSQL", "MySQL"] },
+    { title: "Infrastructure & Databases", items: ["Linux (RHEL)", "Windows Server", "NAS / SAN", "Apache / Tomcat", "CDN / GSLB", "Oracle Database", "PostgreSQL", "MySQL"] },
     { title: "Languages", items: ["Python", "Java", "Shell Script", "PHP", "PRO*C", "Ruby"] },
-    { title: "Project & Technology Management", items: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획", "Agile", "IT 전략/거버넌스", "기술 로드맵"] },
+    { title: "Project & Technology Management", items: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획", "Agile", "IT 전략/거버넌스", "기술 로드맵", "BPM", "MS Project"] },
   ],
 
   certifications: [
-    { name: "정보관리기술사 (74회)", org: "HRD Korea", year: "2024 (재취득) / 2004", featured: true },
-    { name: "PMP — 프로젝트관리전문가", org: "PMI", year: "2004", featured: true },
-    { name: "SCP — 클라우드개발전문가", org: "Samsung SDS", year: "2022", featured: true },
-    { name: "수석감리원", org: "한국정보통신공사협회", year: "2008", featured: true },
-    { name: "CCAH — 빅데이터전문가", org: "Cloudera", year: "2013", featured: true },
-    { name: "SCJP — 자바프로그래머", org: "SUN Microsystems", year: "1999", featured: true },
-    { name: "SW검정 (Professional)", org: "Samsung", year: "2017" },
-    { name: "GB (Green Belt)", org: "한국커리어개발원", year: "2005" },
-    { name: "정보처리 산업기사", org: "HRD Korea", year: "1999" },
-    { name: "워드프로세서 2급", org: "대한상공회의소", year: "1999" },
+    { name: "정보관리기술사 (74회)", org: "HRD Korea", year: "2004.11 취득 · 2024.10", featured: true },
+    { name: "PMP — 프로젝트관리전문가", org: "PMI", year: "2004.04", featured: true },
+    { name: "SCP — 클라우드개발전문가 (Samsung Cloud Platform Certified Cloud Engineer – Associate)", org: "Samsung SDS", year: "2022.08", featured: true },
+    { name: "수석감리원", org: "한국정보통신공사협회", year: "2008.10", featured: true },
+    { name: "CCAH — 빅데이터전문가", org: "Cloudera", year: "2013.07", featured: true },
+    { name: "SCJP — 자바프로그래머", org: "SUN Microsystems", year: "1999.12", featured: true },
+    { name: "SW검정 (Professional)", org: "Samsung", year: "2017.06" },
+    { name: "GB (Green Belt)", org: "한국커리어개발원", year: "2005.08" },
+    { name: "정보처리 산업기사", org: "HRD Korea", year: "1999.01" },
+    { name: "워드프로세서 2급", org: "대한상공회의소", year: "1999.01" },
   ],
+
 
   education: { school: "한양대학교 대학원", degree: "석사 · 컴퓨터공학" },
 
@@ -188,6 +205,9 @@ export const resumeData = {
   jobFunctions: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획"],
   strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
   // Additional — 경험한 도메인 범위 (기존 경력 항목에서 정리)
+  // 직무 이력 (인사 기록 기준)
+  jobTrack: ["시스템개발(프로그래밍) 1999.04–2001.04", "Billing Software 2001.04–2003.07", "연구개발 2003.08–2022.04", "클라우드개발 2022.05–현재"],
+  interests: ["고객 중심 기술 전략 수립", "엔터프라이즈 클라우드 최적화", "멀티/하이브리드 클라우드 아키텍처", "AI 기반 클라우드 SaaS 서비스 기획", "오픈소스 기반 기술 기획 및 전환 전략"],
   domainCoverage: ["엔터프라이즈 클라우드", "통신·방송 빌링", "SmartCity·위치추적", "공공·기업 업무 자동화", "데이터센터·인프라"],
   patents: {
     total: "총 31건",
@@ -353,7 +373,6 @@ export const resumeData = {
   // 7) Education & Certifications 보강 — Education은 위 education 객체와 별도로 상세 영역
   educationDetail: [
     { school: "한양대학교 대학원", degree: "석사 · 컴퓨터공학", period: "" },
-    { school: "한양대학교", degree: "학사 · 컴퓨터 관련 전공", period: "" },
   ],
 
   // 8) References

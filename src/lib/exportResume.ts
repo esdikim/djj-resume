@@ -204,6 +204,8 @@ export function buildMarkdown(templateId: string = "default"): string {
     lines.push(`## Additional`);
     lines.push(`- **Domain Coverage**: ${r.domainCoverage.join(" · ")}`);
     lines.push(`- **Job Functions**: ${r.jobFunctions.join(" · ")}`);
+    lines.push(`- **Job Track**: ${r.jobTrack.join(" → ")}`);
+    lines.push(`- **Professional Interests**: ${r.interests.join(" · ")}`);
     lines.push(`- **Core Strengths**: ${r.strengths.join(" · ")}`);
     lines.push(``);
   }
