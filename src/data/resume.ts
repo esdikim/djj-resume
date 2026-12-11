@@ -9,11 +9,11 @@ export const resumeData = {
   phone: "[전화번호]",
   linkedin: "linkedin.com/in/sungdeok-kim",
 
-  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 국내외 특허 31건, 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
+  summary: `30년+ ICT 경력(1996~현재)의 클라우드 플랫폼 전문가. Samsung SDS·삼성네트웍스·유니텔주식회사에서 프로젝트 관리, PMO, 서비스·솔루션 개발, 연구개발 및 기술 기획을 수행했습니다. Samsung Cloud Platform(SCP) 개발 리더로서 CMP 자체 개발과 IaaS/PaaS·Kubernetes·클라우드 상품 개발을 이끌었고, Ansible/AWX 자동화와 VMware·OpenStack 기반 자체 클라우드 개발 경험을 보유하고 있습니다. 정보관리기술사·수석감리원·PMP 등 전문 자격과 특허 공보 31건(국내 출원 21건·해외·국제 문헌 10건), 10회 이상의 기고 경험을 바탕으로 기술과 기획을 연결합니다.`,
 
   stats: [
     { value: "30+", label: "Years in ICT (1996~)" },
-    { value: "31", label: "Patents (국내 28 · 해외 3)" },
+    { value: "31", label: "Patent Publications (KR 21 · Global 10)" },
     { value: "10+", label: "Publications & Contributions" },
     { value: "40+", label: "Major Projects" },
     { value: "6", label: "Core Certifications" },
@@ -53,7 +53,7 @@ export const resumeData = {
       "Ansible/AWX 기반 운영 자동화로 배포·구성 변경 효율 향상",
       "OpenStack/VMware 듀얼 스택 내재화로 벤더 종속성 완화",
       "GenAI Console 등 AI SaaS 콘솔 기획으로 차세대 서비스 라인 확장",
-      "클라우드·AI·위치추적·빅데이터·OTP·CDN 분야 국내외 특허 31건 보유",
+      "클라우드·AI·위치추적·보안·인프라 분야 특허 공보 31건(국내 21 · 해외·국제 10)",
     ],
   },
 
@@ -108,7 +108,7 @@ export const resumeData = {
   // ───────── 채용자(Recruiter) 관점 추가 섹션 ─────────
 
   // 1) Headline / Value Proposition — 이름 바로 아래 1~2줄 핵심 가치 제안
-  headline: "30년+ ICT | SCP·CMP 개발 리더 | PM·PMO·기술기획 | 특허 31건·기고 10회+",
+  headline: "30년+ ICT | SCP·CMP 개발 리더 | PM·PMO·기술기획 | 특허 공보 31건·기고 10회+",
   valueProposition:
     "통신 빌링 → 솔루션 R&D → 오픈소스·빅데이터 → 클라우드 플랫폼 내재화로 이어지는 30년의 플랫폼 엔지니어링 경험. 적극적이고 긍정적인 태도와 열정을 바탕으로, 기술 개발과 기술 기획의 균형을 갖춰 고객과 조직의 문제를 끝까지 해결합니다.",
   companies: ["Samsung SDS", "삼성네트웍스", "유니텔주식회사"],
@@ -116,10 +116,69 @@ export const resumeData = {
   strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
   patents: {
     total: "총 31건",
-    domestic: "국내 28건",
-    overseas: "해외 3건",
-    fields: ["클라우드", "AI", "위치추적", "빅데이터", "OTP", "CDN"],
+    domestic: "국내 출원 21건",
+    overseas: "해외·국제 문헌 10건",
+    period: "2007–2025",
+    checkedDate: "2026.12.03",
+    archiveUrl: "https://djj-patent.lovable.app",
+    fields: ["클라우드 운영", "AI·번역 자동화", "보안·인증(OTP)", "데이터센터·인프라·CDN", "DB 전환", "위치추적·측위"],
   },
+  representativePatents: [
+    {
+      title: "컴퓨팅 자원에 대한 라이프 사이클 관리 방법 및 시스템",
+      category: "Cloud Operations",
+      year: "2024",
+      number: "KR102944677B1",
+      status: "유지 표시(공식 원부 미확인)",
+      desc: "클라우드 자원 작업을 하위 요청으로 나누고, 실패 시 시퀀스 기반으로 롤백하는 자원 수명주기 관리 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR102944677B1",
+    },
+    {
+      title: "클라우드 어플리케이션 프로비저닝 방법 및 시스템",
+      category: "Cloud · AI",
+      year: "2024–2025",
+      number: "KR20250149086A · US20250315323A1",
+      status: "출원 진행 표시",
+      desc: "메시지에서 워크플로우와 프로토콜 스펙을 도출하고 실행 코드를 결정해 클라우드 애플리케이션을 프로비저닝하는 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR20250149086A",
+    },
+    {
+      title: "클라우드 자원 정합성 관리 방법 및 시스템",
+      category: "Cloud Operations",
+      year: "2024",
+      number: "KR20250153060A",
+      status: "출원 진행 표시",
+      desc: "실제 자원·콘솔·과금 목록을 대조해 오류 자원을 찾고 처리 솔루션을 제공하는 클라우드 운영 정합성 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR20250153060A",
+    },
+    {
+      title: "로컬룰 기반 번역 자동화 방법, 장치, 시스템 및 컴퓨터 프로그램",
+      category: "AI · Automation",
+      year: "2024–2025",
+      number: "KR20250133132A · US20250278581A1",
+      status: "출원 진행 표시",
+      desc: "우선순위 테이블과 고유 표현 세트를 적용해 번역하고, 결과로 우선순위를 갱신하는 로컬룰 기반 자동화 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR20250133132A",
+    },
+    {
+      title: "OTP 기반 인증 시스템 및 방법",
+      category: "Security · Authentication",
+      year: "2014–2015",
+      number: "KR102252396B1 · US9998456B2",
+      status: "유지 표시(공식 원부 미확인)",
+      desc: "인증 성공 통계의 시각 정보를 활용해 서버 측 OTP를 생성하고 클라이언트를 인증하는 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR102252396B1",
+    },
+    {
+      title: "글로벌 서버 로드 밸런서의 동적 캐쉬 유효 기간 제어",
+      category: "Infrastructure · CDN",
+      year: "2014",
+      number: "KR102295664B1 · US9954941B2",
+      status: "유지 표시(공식 원부 미확인)",
+      desc: "GSLB 상태와 부하량에 따라 DNS 캐시 TTL을 동적으로 갱신해 지역 서버 간 부하 분산을 제어하는 기술.",
+      url: "https://djj-patent.lovable.app/patents/KR102295664B1",
+    },
+  ],
   publicationSummary: "전자신문·정보처리학회·삼성블로그 등 10회 이상 기고",
 
   // 2) Expertise Matrix — 영역별 숙련도 (Expert / Advanced / Proficient)
@@ -139,8 +198,8 @@ export const resumeData = {
   keyAchievements: [
     {
       metric: "31건",
-      label: "국내외 특허 보유 (국내 28건 · 해외 3건)",
-      detail: "클라우드, AI, 위치추적, 빅데이터, OTP, CDN 관련 특허를 통해 플랫폼·서비스 기술의 독창성을 입증.",
+      label: "특허 공보 (국내 출원 21건 · 해외·국제 문헌 10건)",
+      detail: "2007–2025년 공개 공보 기준으로 클라우드 운영, AI, 위치추적, 보안·인증, 데이터센터·인프라 기술의 독창성을 입증.",
     },
     {
       metric: "10회+",

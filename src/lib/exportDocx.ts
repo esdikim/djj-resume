@@ -164,8 +164,57 @@ export async function exportDocx(templateId: string = "default") {
   // Patents
   if (S.has("patents")) {
     children.push(h("Patents & Intellectual Property", HeadingLevel.HEADING_1, 28));
-    children.push(bullet(`보유 규모: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`));
+    children.push(bullet(`공보 규모: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`));
+    children.push(bullet(`출원 기간: ${r.patents.period}`));
     children.push(bullet(`기술 분야: ${r.patents.fields.join(" · ")}`));
+    children.push(
+      bulletRich([
+        new TextRun({ text: "전체 특허 아카이브: ", bold: true, size: 20, font: FONT }),
+        new ExternalHyperlink({
+          link: r.patents.archiveUrl,
+          children: [
+            new TextRun({
+              text: "DJJ Patent — 김성덕 특허 포트폴리오",
+              size: 20,
+              font: FONT,
+              color: "1D4ED8",
+              underline: {},
+            }),
+          ],
+        }),
+      ]),
+    );
+    children.push(bullet(`자료 기준: 공개 공보 ${r.patents.checkedDate} 확인 · 개별 특허의 현재 상태는 상세 페이지 참조`));
+    children.push(h("Representative Patents", HeadingLevel.HEADING_2, 22));
+    r.representativePatents.forEach((patent) => {
+      children.push(
+        new Paragraph({
+          bullet: { level: 0 },
+          spacing: { after: 40 },
+          children: [
+            new ExternalHyperlink({
+              link: patent.url,
+              children: [
+                new TextRun({
+                  text: patent.title,
+                  bold: true,
+                  size: 20,
+                  font: FONT,
+                  color: "1D4ED8",
+                  underline: {},
+                }),
+              ],
+            }),
+            new TextRun({ text: ` — ${patent.number} (${patent.year}) · ${patent.status}`, size: 20, font: FONT }),
+          ],
+        }),
+        new Paragraph({
+          spacing: { after: 100 },
+          indent: { left: 720 },
+          children: [new TextRun({ text: `${patent.category}: ${patent.desc}`, size: 18, font: FONT, color: "4B5563" })],
+        }),
+      );
+    });
   }
 
   // Experience

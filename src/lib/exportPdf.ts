@@ -73,12 +73,32 @@ export async function exportPdf(markdown?: string) {
   container.innerHTML = html;
   document.body.appendChild(container);
 
+  // html2canvas는 링크를 이미지로만 복사하므로, PDF에는 실제 클릭 가능한 링크 영역을 별도로 추가한다.
+  const containerRect = container.getBoundingClientRect();
+  const linkRects = Array.from(container.querySelectorAll("a[href]")).map((anchor) => {
+    const rect = anchor.getBoundingClientRect();
+    return {
+      href: anchor.getAttribute("href") ?? "",
+      left: rect.left - containerRect.left,
+      top: rect.top - containerRect.top,
+      width: rect.width,
+      height: rect.height,
+    };
+  });
+
   try {
     const canvas = await html2canvas(container, {
       scale: 2,
       backgroundColor: "#ffffff",
       useCORS: true,
       logging: false,
+      onclone: (clonedDocument) => {
+        // 출력물은 모두 인라인 스타일을 사용하므로, html2canvas가 해석하지 못하는
+        // 페이지의 oklch 기반 전역 스타일은 복제본에서 제거한다.
+        clonedDocument.querySelectorAll('style, link[rel="stylesheet"]').forEach((element) => element.remove());
+        clonedDocument.documentElement.style.cssText = "background:#ffffff;color:#111827";
+        clonedDocument.body.style.cssText = "margin:0;background:#ffffff;color:#111827";
+      },
     });
 
     const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
@@ -100,6 +120,24 @@ export async function exportPdf(markdown?: string) {
       pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
       heightLeft -= pageHeight;
     }
+
+    const pageCount = Math.ceil(imgHeight / pageHeight);
+    const cssPxToMm = (canvas.width / 2) > 0 ? imgWidth / (canvas.width / 2) : 1;
+    linkRects.forEach((link) => {
+      if (!link.href) return;
+      const x = link.left * cssPxToMm;
+      const y = link.top * cssPxToMm;
+      const width = link.width * cssPxToMm;
+      const height = link.height * cssPxToMm;
+      for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
+        const pageY = y - pageIndex * pageHeight;
+        if (pageY + height < 0 || pageY > pageHeight) continue;
+        const visibleTop = Math.max(0, pageY);
+        const visibleBottom = Math.min(pageHeight, pageY + height);
+        pdf.setPage(pageIndex + 1);
+        pdf.link(x, visibleTop, width, visibleBottom - visibleTop, { url: link.href });
+      }
+    });
 
     pdf.save(`resume-${resumeData.nameEn.toLowerCase().replace(/\s+/g, "-")}.pdf`);
   } finally {

@@ -78,8 +78,16 @@ export function buildMarkdown(templateId: string = "default"): string {
   }
   if (has(S, "patents")) {
     lines.push(`## Patents & Intellectual Property`);
-    lines.push(`- **보유 규모**: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`);
+    lines.push(`- **공보 규모**: ${r.patents.total} (${r.patents.domestic} · ${r.patents.overseas})`);
+    lines.push(`- **출원 기간**: ${r.patents.period}`);
     lines.push(`- **기술 분야**: ${r.patents.fields.join(" · ")}`);
+    lines.push(`- **전체 특허 아카이브**: [DJJ Patent — 김성덕 특허 포트폴리오](${r.patents.archiveUrl})`);
+    lines.push(`- **자료 기준**: 공개 공보 ${r.patents.checkedDate} 확인 · 개별 특허의 현재 상태는 상세 페이지 참조`);
+    lines.push(``);
+    lines.push(`### Representative Patents`);
+    r.representativePatents.forEach((p) => {
+      lines.push(`- **[${p.title}](${p.url})** — ${p.number} (${p.year}) · ${p.status}  \n  ${p.category}: ${p.desc}`);
+    });
     lines.push(``);
   }
   if (has(S, "experience")) {
@@ -187,6 +195,7 @@ export function buildMarkdown(templateId: string = "default"): string {
 export function buildPlainText(templateId: string = "default"): string {
   return buildMarkdown(templateId)
     .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/\*(.+?)\*/g, "$1")
     .replace(/^- /gm, "• ")

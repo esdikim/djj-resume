@@ -155,6 +155,7 @@ export function ResumeEditor({ userId, userEmail }: { userId: string; userEmail?
       "text/plain",
       content
         .replace(/^#{1,6}\s+/gm, "")
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
         .replace(/\*\*(.+?)\*\*/g, "$1")
         .replace(/\*(.+?)\*/g, "$1")
         .replace(/^- /gm, "• "),
