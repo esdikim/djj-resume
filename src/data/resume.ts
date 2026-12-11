@@ -90,7 +90,7 @@ export const resumeData = {
     { period: "2013 (1년)", title: "VDI 로그 관리/검색 시스템 구축 · 빅데이터 실습 TF", desc: "Java/RHEL/Apache/Tomcat 기반 로그 시스템 및 빅데이터 전문가 양성.", aud: ["rnd", "solution-architect"] },
     { period: "2010–2012 (3년)", title: "기술 로드맵 / 경영혁신 마스터플랜", desc: "인프라본부 기술 로드맵, 본부 솔루션 경쟁력 강화 혁신과제 (BPM, 전략경영).", aud: ["pm-strategy", "solution-architect"] },
     { period: "2004–2009 (6년)", title: "RFID/USN 위치추적 솔루션 개발", desc: "PRO*C, Oracle, Windows Server 기반 SmartCity 위치추적 솔루션 개발.", aud: ["rnd"] },
-    { period: "1996–2003 (7년)", title: "유니텔주식회사 · AT&T Billing System 개발/운영", desc: "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영, 청구 자동화 시스템 구축.", aud: ["rnd"] },
+    { period: "1996–2003 (빌링 경력 7년)", title: "Billing System 개발/운영 (유니텔·삼성네트웍스)", desc: "유니텔·방송·e삼성 등 빌링/청구/수납 시스템 개발 및 운영, 청구 자동화 시스템 구축.", aud: ["rnd"] },
   ],
 
   // 시기별 경력 — "소속/역할 · 기간 · 한 줄 범위 · 주요 업무 · Selected Impact Cases" 형식
@@ -137,9 +137,10 @@ export const resumeData = {
     {
       org: "삼성네트웍스",
       title: "RFID/USN·위치추적 솔루션 R&D | 연구개발",
-      period: "2004 – 2009",
-      scope: "RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 구축에 적용했습니다.",
+      period: "2000 – 2009",
+      scope: "초기 빌링 소프트웨어 직무를 거쳐 RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 구축에 적용했습니다.",
       bullets: [
+        "초기 빌링 업무 수행 — Billing Software 직무 (2001.04–2003.07)",
         "위치추적·측위 분야 특허 11건 출원 (2007–2009) — 근거리 정밀 측정, 양방향 거리 측정, 위치 정보 관리 등",
         "**RFID/USN 위치추적 솔루션 개발** (2009.01–2009.12 · 11.9MM) — 연구개발·솔루션 개발·프로젝트 관리, SmartCity 구축",
         "PRO*C, Oracle Database, Windows Server, Apache, SVN, MS Project 활용",
@@ -152,8 +153,8 @@ export const resumeData = {
     {
       org: "유니텔주식회사",
       title: "Billing System 개발·운영",
-      period: "1996 – 2003",
-      scope: "통신·방송 서비스의 빌링·청구·수납 시스템을 개발하고 운영했습니다 (빌링 7년).",
+      period: "1996 – 2000",
+      scope: "통신·방송 서비스의 빌링·청구·수납 시스템을 개발하고 운영했습니다. 이후 삼성네트웍스에서도 빌링 소프트웨어 직무를 수행해 총 7년의 빌링 경험을 보유하고 있습니다.",
       bullets: [
         "**UNITEL Billing System 개발** (1996.05–1999.02 · 32.4MM)",
         "**AT&T Billing System 개발 및 운영** (1997.07–1998.10 · 15.6MM)",
@@ -162,7 +163,6 @@ export const resumeData = {
         "**유니텔 빌링시스템(고객) 운영** (1999.05–1999.11 · 6.0MM)",
         "**청구작업자동화 시스템 개발** (1999.08–2000.02 · 6.0MM)",
         "도움방관리시스템 (1997.03–1997.08 · 5.0MM), 우편물관리시스템 (1996.08–1996.11 · 3.0MM)",
-        "유니텔·방송·e삼성 등 빌링 업무 수행 — Billing Software 직무 (2001.04–2003.07)",
       ],
       cases: [],
       aud: [] as string[], // 회사 구분을 위해 모든 템플릿에 노출
@@ -206,8 +206,8 @@ export const resumeData = {
   // 회사별 재직 구간 (최근 순) — 경력 블록의 회사 머리글과 특허 묶음에 사용
   companyInfo: [
     { name: "Samsung SDS", period: "2010 — 현재", focus: "클라우드 플랫폼 · 오픈소스·데이터 · 기술 기획" },
-    { name: "삼성네트웍스", period: "2003 — 2009", focus: "RFID/USN·위치추적 솔루션 연구개발" },
-    { name: "유니텔주식회사", period: "1996 — 2003", focus: "빌링 시스템 개발·운영" },
+    { name: "삼성네트웍스", period: "2000 — 2009", focus: "빌링 소프트웨어 · RFID/USN·위치추적 솔루션 연구개발" },
+    { name: "유니텔주식회사", period: "1996 — 2000", focus: "빌링 시스템 개발·운영" },
   ],
   jobFunctions: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획"],
   strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
