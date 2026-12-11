@@ -97,7 +97,7 @@ export const resumeData = {
   // org가 비어 있으면 역할명만 표시한다 (재직 기간이 확인된 회사만 org에 기입).
   careerStages: [
     {
-      org: "",
+      org: "Samsung SDS",
       title: "오픈소스·데이터 플랫폼 전환 | 연구개발·연구기획",
       period: "2013 – 2017",
       scope: "상용 중심 인프라를 오픈소스 DBMS·빅데이터 기반으로 전환하는 과제와 B2B 클라우드 자동화 R&D를 연구 개발자·연구기획자로 수행했습니다.",
@@ -119,7 +119,7 @@ export const resumeData = {
       aud: ["rnd", "solution-architect", "pm-strategy"],
     },
     {
-      org: "",
+      org: "Samsung SDS",
       title: "기술 기획·전략 | 기술 로드맵·경영혁신",
       period: "2010 – 2012",
       scope: "인프라본부의 기술 방향, 신규 솔루션, 솔루션 경쟁력 강화를 위한 중장기 계획을 수립하고 추진했습니다.",
@@ -135,18 +135,19 @@ export const resumeData = {
       aud: ["pm-strategy", "solution-architect"],
     },
     {
-      org: "",
+      org: "삼성네트웍스",
       title: "RFID/USN·위치추적 솔루션 R&D | 연구개발",
       period: "2004 – 2009",
       scope: "RFID/USN/RTLS 기반 위치추적 솔루션을 개발하고 SmartCity 구축에 적용했습니다.",
       bullets: [
+        "위치추적·측위 분야 특허 11건 출원 (2007–2009) — 근거리 정밀 측정, 양방향 거리 측정, 위치 정보 관리 등",
         "**RFID/USN 위치추적 솔루션 개발** (2009.01–2009.12 · 11.9MM) — 연구개발·솔루션 개발·프로젝트 관리, SmartCity 구축",
         "PRO*C, Oracle Database, Windows Server, Apache, SVN, MS Project 활용",
         "RFID/USN/RTLS 솔루션 개발 5년, 위치추적 솔루션 개발 3년",
         "전자신문 「진화하는 위치추적서비스」 등 위치추적 분야 기고",
       ],
       cases: [],
-      aud: ["rnd"],
+      aud: [] as string[], // 회사 구분을 위해 모든 템플릿에 노출
     },
     {
       org: "유니텔주식회사",
@@ -164,7 +165,7 @@ export const resumeData = {
         "유니텔·방송·e삼성 등 빌링 업무 수행 — Billing Software 직무 (2001.04–2003.07)",
       ],
       cases: [],
-      aud: ["rnd"],
+      aud: [] as string[], // 회사 구분을 위해 모든 템플릿에 노출
     },
   ],
 
@@ -202,6 +203,12 @@ export const resumeData = {
   valueProposition:
     "기업의 클라우드 플랫폼을 직접 설계·개발·내재화해 온 기술 리더. 통신 빌링 → 솔루션 R&D → 오픈소스·빅데이터 → 클라우드 플랫폼으로 이어지는 30년의 경험과 적극적·긍정적·열정적인 실행력으로, 기술 개발과 기술 기획을 연결해 고객과 조직의 문제를 끝까지 해결합니다.",
   companies: ["Samsung SDS", "삼성네트웍스", "유니텔주식회사"],
+  // 회사별 재직 구간 (최근 순) — 경력 블록의 회사 머리글과 특허 묶음에 사용
+  companyInfo: [
+    { name: "Samsung SDS", period: "2010 — 현재", focus: "클라우드 플랫폼 · 오픈소스·데이터 · 기술 기획" },
+    { name: "삼성네트웍스", period: "2003 — 2009", focus: "RFID/USN·위치추적 솔루션 연구개발" },
+    { name: "유니텔주식회사", period: "1996 — 2003", focus: "빌링 시스템 개발·운영" },
+  ],
   jobFunctions: ["프로젝트 관리", "PMO", "서비스 개발", "솔루션 개발", "연구개발", "기술 기획"],
   strengths: ["적극적·긍정적·열정적인 실행력", "기술 개발과 기술 기획을 아우르는 균형 역량"],
   // Additional — 경험한 도메인 범위 (기존 경력 항목에서 정리)

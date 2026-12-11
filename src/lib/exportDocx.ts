@@ -13,7 +13,7 @@ import {
   ShadingType,
   ExternalHyperlink,
 } from "docx";
-import { getFilteredResume } from "./exportResume";
+import { getFilteredResume, patentsByCompany, companyHeading } from "./exportResume";
 
 const FONT = "Malgun Gothic";
 
@@ -239,12 +239,24 @@ export async function exportDocx(templateId: string = "default") {
     });
   }
 
+  if (S.has("patents")) {
+    children.push(h("회사별 특허 목록 (국내 출원 기준 · 해외·국제 문헌 병기)", HeadingLevel.HEADING_2, 22));
+    patentsByCompany().forEach((g) => {
+      children.push(p(g.heading, { bold: true }));
+      g.lines.forEach((l) => children.push(bulletRich(richRuns(l, 18))));
+    });
+  }
+
   // Experience
   if (S.has("experience")) {
     children.push(h("Professional Experience", HeadingLevel.HEADING_1, 28));
-    children.push(p(`Career Companies — ${r.companies.join(" · ")}`, { bold: true }));
-    children.push(h(`${r.currentRole.company} | ${r.currentRole.role}`, HeadingLevel.HEADING_2, 24));
-    children.push(p(`${r.currentRole.period} | ${r.currentRole.location}`, { bold: true }));
+    children.push(
+      p(`Career Companies — ${[...r.companyInfo].reverse().map((c) => `${c.name} (${c.period})`).join(" → ")}`, { bold: true }),
+    );
+    const ch = companyHeading(r.currentRole.company);
+    children.push(h(ch.title, HeadingLevel.HEADING_2, 26));
+    children.push(p(ch.sub, { bold: true, spacingAfter: 120 }));
+    children.push(p(`${r.currentRole.role} | ${r.currentRole.period} | ${r.currentRole.location}`, { bold: true, size: 22 }));
     children.push(
       new Paragraph({
         spacing: { after: 80 },
@@ -281,9 +293,20 @@ export async function exportDocx(templateId: string = "default") {
   }
 
   if (S.has("earlier") && r.careerStages.length) {
+    let lastOrg = S.has("experience") ? r.currentRole.company : "";
     r.careerStages.forEach((st) => {
-      children.push(h(`${st.org ? `${st.org} | ` : ""}${st.title}`, HeadingLevel.HEADING_2, 24));
-      children.push(p(st.period, { bold: true }));
+      if (st.org !== lastOrg) {
+        const ch = companyHeading(st.org);
+        children.push(h(ch.title, HeadingLevel.HEADING_2, 26));
+        children.push(p(ch.sub, { bold: true, spacingAfter: 120 }));
+        lastOrg = st.org;
+      }
+      children.push(
+        new Paragraph({
+          spacing: { before: 160, after: 80 },
+          children: [new TextRun({ text: `${st.title} | ${st.period}`, bold: true, size: 22, font: FONT })],
+        }),
+      );
       children.push(p(st.scope, { spacingAfter: 120 }));
       st.bullets.forEach((b) => children.push(bulletRich(richRuns(b))));
       if (st.cases.length) {

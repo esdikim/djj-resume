@@ -1,4 +1,5 @@
 import { resumeData } from "@/data/resume";
+import { patentList, PATENT_BASE_URL } from "@/data/patentList";
 import { getTemplate, matchTags, type ResumeTemplate, type ResumeSectionId } from "@/data/templates";
 
 // 마스터 데이터 + 템플릿 → 필터링된 이력서 데이터 반환
@@ -24,6 +25,29 @@ export function getFilteredResume(templateId: string = "default") {
       reflections: filter(r.reflections),
     },
   };
+}
+
+// 회사별 특허 목록 — 마크다운 한 줄씩 (Word 내보내기도 같은 줄을 사용)
+export function patentsByCompany() {
+  return resumeData.companyInfo
+    .map((c) => {
+      const items = patentList.filter((p) => p.company === c.name);
+      const years = items.map((p) => p.year).sort();
+      return {
+        company: c.name,
+        heading: items.length ? `${c.name} — ${items.length}건 (${years[0]}–${years[years.length - 1]} 출원)` : "",
+        lines: items.map(
+          (p) =>
+            `[${p.title}](${PATENT_BASE_URL}${p.id}) — ${p.id} (${p.year})${p.overseas.length ? ` · 해외·국제: ${p.overseas.join(", ")}` : ""} · ${p.status}`,
+        ),
+      };
+    })
+    .filter((g) => g.lines.length);
+}
+
+export function companyHeading(name: string) {
+  const c = resumeData.companyInfo.find((x) => x.name === name);
+  return { title: name, sub: c ? `${c.period} | ${c.focus}` : "" };
 }
 
 function has(sections: ResumeSectionId[], id: ResumeSectionId) {
@@ -88,13 +112,24 @@ export function buildMarkdown(templateId: string = "default"): string {
       lines.push(`- **[${p.title}](${p.url})** — ${p.number} (${p.year}) · ${p.status}  \n  ${p.category}: ${p.desc}`);
     });
     lines.push(``);
+    lines.push(`### 회사별 특허 목록 (국내 출원 기준 · 해외·국제 문헌 병기)`);
+    patentsByCompany().forEach((g) => {
+      lines.push(`**${g.heading}**`);
+      g.lines.forEach((l) => lines.push(`- ${l}`));
+      lines.push(``);
+    });
   }
   if (has(S, "experience")) {
     lines.push(`## Professional Experience`);
-    lines.push(`**Career Companies** — ${r.companies.join(" · ")}`);
+    lines.push(
+      `**Career Companies** — ${[...r.companyInfo].reverse().map((c) => `${c.name} (${c.period})`).join(" → ")}`,
+    );
     lines.push(``);
-    lines.push(`### ${r.currentRole.company} | ${r.currentRole.role}`);
-    lines.push(`**${r.currentRole.period} | ${r.currentRole.location}**  `);
+    const ch = companyHeading(r.currentRole.company);
+    lines.push(`### ${ch.title}`);
+    lines.push(`**${ch.sub}**`);
+    lines.push(``);
+    lines.push(`**${r.currentRole.role} | ${r.currentRole.period} | ${r.currentRole.location}**  `);
     lines.push(`*${r.currentRole.sub}*`);
     lines.push(``);
     lines.push(r.currentRole.scope);
@@ -116,11 +151,19 @@ export function buildMarkdown(templateId: string = "default"): string {
     lines.push(``);
   }
   if (has(S, "earlier") && r.careerStages.length) {
+    // 현재 역할(experience)을 출력했다면 그 회사 머리글은 이미 나와 있다
+    let lastOrg = has(S, "experience") ? r.currentRole.company : "";
     r.careerStages.forEach((st) => {
-      lines.push(`---`);
-      lines.push(``);
-      lines.push(`### ${st.org ? `${st.org} | ` : ""}${st.title}`);
-      lines.push(`**${st.period}**`);
+      if (st.org !== lastOrg) {
+        const ch = companyHeading(st.org);
+        lines.push(`---`);
+        lines.push(``);
+        lines.push(`### ${ch.title}`);
+        lines.push(`**${ch.sub}**`);
+        lines.push(``);
+        lastOrg = st.org;
+      }
+      lines.push(`**${st.title} | ${st.period}**`);
       lines.push(``);
       lines.push(st.scope);
       lines.push(``);
